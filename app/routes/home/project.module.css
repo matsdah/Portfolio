@@ -1,0 +1,73 @@
+/* Windows step left and right across the desktop, as if they'd been dragged there */
+.window {
+  --edge: max(4vw, (100% - 1500px) / 2);
+
+  width: calc(100% - var(--edge));
+  max-width: 1120px;
+
+  margin-inline: var(--edge) auto;
+
+  &:nth-child(odd) {
+    margin-inline: auto var(--edge);
+  }
+
+  @media (--mediaTablet) {
+    &,
+    &:nth-child(odd) {
+      width: 100%;
+      margin-inline: 0;
+      max-width: none;
+    }
+  }
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: var(--spaceXL);
+  padding: var(--spaceL);
+
+  @media (--mediaTablet) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spaceS);
+  }
+
+  @media (--mediaMobile) {
+    padding: 14px;
+  }
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spaceL);
+  max-width: 62ch;
+}
+
+.facts {
+  border-top: var(--line) dotted var(--text);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+  gap: var(--spaceS);
+  padding: var(--spaceS) 0;
+  border-bottom: var(--line) dotted var(--text);
+}
+
+.label {
+  font-family: var(--fontStackDisplay);
+  font-size: var(--fontSizeBodyL);
+  line-height: 1.2;
+}
+
+.value {
+  margin: 0;
+  font-size: var(--fontSizeBodyS);
+  line-height: 1.5;
+}
+
+.button {
+  align-self: flex-start;
+}

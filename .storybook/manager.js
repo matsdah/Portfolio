@@ -3,7 +3,7 @@ import { addons } from '@storybook/addons';
 
 addons.setConfig({
   theme: {
-    ...themes.dark,
+    ...themes.light,
     brandImage: './icon.svg',
     brandTitle: 'Mateo Andrioli Components',
     brandUrl: 'https://mateoandrioli.pages.dev',

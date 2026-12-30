@@ -1,100 +1,58 @@
 import profileImgLarge from '~/assets/profile-large.jpg';
-import profileImgPlaceholder from '~/assets/profile-placeholder.jpg';
 import profileImg from '~/assets/profile.jpg';
 import { Button } from '~/components/button';
-import { DecoderText } from '~/components/decoder-text';
-import { Divider } from '~/components/divider';
-import { DotGradient } from '~/components/dot-gradient';
-import { Heading } from '~/components/heading';
-import { Image } from '~/components/image';
-import { Section } from '~/components/section';
+import { DitherImage } from '~/components/dither-image';
 import { Text } from '~/components/text';
-import { Transition } from '~/components/transition';
-import { Fragment, useState } from 'react';
+import { Window } from '~/components/window';
 import { useI18n } from '~/i18n';
-import { media } from '~/utils/style';
+import { socialLinks } from '~/layouts/navbar/nav-data';
 import styles from './profile.module.css';
 
-const ProfileText = ({ visible, titleId }) => {
-  const { t } = useI18n();
-  const { profile } = t.home;
-
-  return (
-    <Fragment>
-      <Heading className={styles.title} data-visible={visible} level={3} id={titleId}>
-        <DecoderText text={profile.title} start={visible} delay={500} />
-      </Heading>
-      <Text className={styles.description} data-visible={visible} size="l" as="p">
-        {profile.intro}
-      </Text>
-      <Text className={styles.description} data-visible={visible} size="l" as="p">
-        {profile.outro}
-      </Text>
-    </Fragment>
-  );
-};
-
-export const Profile = ({ id, visible, sectionRef }) => {
-  const [focused, setFocused] = useState(false);
-  const titleId = `${id}-title`;
+export const Profile = ({ id }) => {
   const { t, localize } = useI18n();
   const { profile } = t.home;
 
   return (
-    <Section
-      className={styles.profile}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
-      as="section"
+    <Window
       id={id}
-      ref={sectionRef}
-      aria-labelledby={titleId}
-      tabIndex={-1}
+      title={profile.tag}
+      className={styles.window}
+      bodyClassName={styles.body}
     >
-      <Transition in={visible || focused} timeout={0}>
-        {({ visible, nodeRef }) => (
-          <div className={styles.content} ref={nodeRef}>
-            <div className={styles.column}>
-              <ProfileText visible={visible} titleId={titleId} />
-              <Button
-                secondary
-                className={styles.button}
-                data-visible={visible}
-                href={localize('/contact')}
-                icon="send"
+      <DitherImage
+        srcSet={`${profileImg} 480w, ${profileImgLarge} 960w`}
+        src={profileImg}
+        sizes="(max-width: 696px) 90vw, 340px"
+        width={960}
+        height={1280}
+        alt={profile.imageAlt}
+      />
+      <div className={styles.content}>
+        <p className={styles.greeting}>{profile.title}</p>
+        <Text as="p" size="l">
+          {profile.intro}
+        </Text>
+        <Text as="p" size="l">
+          {profile.outro}
+        </Text>
+        <Button className={styles.button} href={localize('/contact')}>
+          {profile.button}
+        </Button>
+        <ul className={styles.links} aria-label={t.nav.links}>
+          {socialLinks.map(({ label, url }) => (
+            <li key={label}>
+              <a
+                className={styles.link}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                {profile.button}
-              </Button>
-            </div>
-            <div className={styles.column}>
-              <div className={styles.tag} aria-hidden>
-                <Divider
-                  notchWidth="64px"
-                  notchHeight="8px"
-                  collapsed={!visible}
-                  collapseDelay={1000}
-                />
-                <div className={styles.tagText} data-visible={visible}>
-                  {profile.tag}
-                </div>
-              </div>
-              <div className={styles.image}>
-                <Image
-                  reveal
-                  delay={100}
-                  placeholder={profileImgPlaceholder}
-                  srcSet={`${profileImg} 480w, ${profileImgLarge} 960w`}
-                  width={960}
-                  height={1280}
-                  sizes={`(max-width: ${media.mobile}px) 100vw, 480px`}
-                  alt={profile.imageAlt}
-                />
-                <DotGradient className={styles.dots} data-visible={visible} />
-              </div>
-            </div>
-          </div>
-        )}
-      </Transition>
-    </Section>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Window>
   );
 };

@@ -3,31 +3,22 @@
     --duration: 500ms;
     --progress: 0;
     --delay: 300ms;
-    --opacity: 1;
 
-    height: 2px;
-    background: var(--accent);
+    height: 4px;
+    background: var(--text);
     position: fixed;
     top: 0;
     right: 0;
     left: 0;
-    z-index: var(--zIndex4);
-    opacity: var(--opacity);
+    z-index: var(--zIndex5);
     transform: scaleX(var(--progress));
     transform-origin: left;
-    transition: transform var(--duration) var(--bezierFastoutSlowin) var(--delay);
-
-    [data-theme='light'] & {
-      height: 3px;
-    }
+    transition: transform var(--duration) steps(24) var(--delay);
 
     &[data-status='idle'][data-complete='true'] {
       --progress: 0;
-      --delay: 300ms;
-      --opacity: 0;
 
-      transition: transform var(--duration) var(--bezierFastoutSlowin) var(--delay),
-        opacity var(--duration) var(--bezierFastoutSlowin);
+      transition: none;
     }
 
     &[data-status='loading'] {
@@ -36,11 +27,13 @@
 
     &[data-status='idle'][data-complete='false'] {
       --progress: 1;
+      --delay: 0ms;
+      --duration: 200ms;
     }
 
     &[data-visible='false'] {
       transform: scaleX(0);
-      opacity: 0;
+      visibility: hidden;
     }
   }
 }

@@ -36,7 +36,6 @@ export function ProjectHeader({
           {!!url && (
             <Button
               secondary
-              iconHoverShift
               className={styles.linkButton}
               icon="chevron-right"
               href={url}

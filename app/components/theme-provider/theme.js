@@ -2,8 +2,8 @@ import { pxToRem } from '~/utils/style';
 
 // Full list of tokens
 const baseTokens = {
-  black: 'oklch(0% 0 0)',
-  white: 'oklch(100% 0 0)',
+  black: '#000',
+  white: '#fff',
   bezierFastoutSlowin: 'cubic-bezier(0.4, 0.0, 0.2, 1)',
   durationXS: '200ms',
   durationS: '300ms',
@@ -12,29 +12,35 @@ const baseTokens = {
   durationXL: '800ms',
   systemFontStack:
     'system-ui, -apple-system, BlinkMacSystemFont, San Francisco, Roboto, Segoe UI, Ubuntu, Helvetica Neue, sans-serif',
-  fontStack: `Gotham, var(--systemFontStack)`,
+  fontStack: `'Geist Pixel', var(--systemFontStack)`,
+  fontStackDisplay: `'Jersey 15', var(--systemFontStack)`,
   monoFontStack:
     'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace',
   fontWeightRegular: 400,
-  fontWeightMedium: 500,
-  fontWeightBold: 700,
-  fontSizeH0: pxToRem(140),
-  fontSizeH1: pxToRem(100),
-  fontSizeH2: pxToRem(58),
-  fontSizeH3: pxToRem(38),
-  fontSizeH4: pxToRem(28),
+  // Both typefaces have a single weight
+  fontWeightMedium: 400,
+  fontWeightBold: 400,
+  // The display face is drawn on a 15px grid, so multiples of 15 are the sharpest
+  fontSizeH0: pxToRem(150),
+  fontSizeH1: pxToRem(90),
+  fontSizeH2: pxToRem(60),
+  fontSizeH3: pxToRem(45),
+  fontSizeH4: pxToRem(30),
   fontSizeH5: pxToRem(24),
+  fontSizeUi: pxToRem(22),
   fontSizeBodyXL: pxToRem(22),
   fontSizeBodyL: pxToRem(20),
   fontSizeBodyM: pxToRem(18),
   fontSizeBodyS: pxToRem(16),
   fontSizeBodyXS: pxToRem(14),
-  lineHeightTitle: '1.1',
-  lineHeightBody: '1.6',
+  lineHeightTitle: '0.9',
+  lineHeightBody: '1.5',
   maxWidthS: '540px',
   maxWidthM: '720px',
   maxWidthL: '1096px',
   maxWidthXL: '1680px',
+  line: '2px',
+  barHeight: '44px',
   spaceOuter: '64px',
   spaceXS: '4px',
   spaceS: '8px',
@@ -54,10 +60,7 @@ const baseTokens = {
 };
 
 // Tokens that change based on viewport size
-const tokensDesktop = {
-  fontSizeH0: pxToRem(120),
-  fontSizeH1: pxToRem(80),
-};
+const tokensDesktop = {};
 
 const tokensLaptop = {
   maxWidthS: '480px',
@@ -65,68 +68,56 @@ const tokensLaptop = {
   maxWidthL: '1000px',
   maxWidthXL: '1100px',
   spaceOuter: '48px',
-  fontSizeH0: pxToRem(100),
-  fontSizeH1: pxToRem(70),
-  fontSizeH2: pxToRem(50),
-  fontSizeH3: pxToRem(36),
-  fontSizeH4: pxToRem(26),
-  fontSizeH5: pxToRem(22),
+  fontSizeH0: pxToRem(120),
 };
 
 const tokensTablet = {
-  fontSizeH0: pxToRem(80),
-  fontSizeH1: pxToRem(60),
-  fontSizeH2: pxToRem(48),
-  fontSizeH3: pxToRem(32),
-  fontSizeH4: pxToRem(24),
-  fontSizeH5: pxToRem(20),
+  spaceOuter: '24px',
+  fontSizeH0: pxToRem(90),
+  fontSizeH1: pxToRem(75),
 };
 
 const tokensMobile = {
-  spaceOuter: '24px',
-  fontSizeH0: pxToRem(56),
-  fontSizeH1: pxToRem(40),
-  fontSizeH2: pxToRem(34),
-  fontSizeH3: pxToRem(28),
-  fontSizeH4: pxToRem(22),
-  fontSizeH5: pxToRem(18),
-  fontSizeBodyL: pxToRem(17),
-  fontSizeBodyM: pxToRem(16),
-  fontSizeBodyS: pxToRem(14),
+  spaceOuter: '12px',
+  fontSizeH0: pxToRem(75),
+  fontSizeH1: pxToRem(60),
+  fontSizeH2: pxToRem(45),
+  fontSizeBodyL: pxToRem(18),
+  fontSizeBodyM: pxToRem(17),
 };
 
 const tokensMobileSmall = {
-  spaceOuter: '16px',
-  fontSizeH0: pxToRem(42),
-  fontSizeH1: pxToRem(38),
-  fontSizeH2: pxToRem(28),
-  fontSizeH3: pxToRem(24),
-  fontSizeH4: pxToRem(20),
+  spaceOuter: '8px',
+  fontSizeH0: pxToRem(60),
 };
 
 // Tokens that change based on theme
-const dark = {
-  background: 'oklch(17.76% 0 0)',
-  backgroundLight: 'oklch(21.78% 0 0)',
-  primary: 'oklch(84.42% 0.19 202.24)',
-  accent: 'oklch(84.42% 0.19 202.24)',
-  error: 'oklch(65.91% 0.249 13.76)',
-  text: 'var(--white)',
+// The screen only has two colors, so greys are patterns of dots and the dark theme
+// swaps them around
+const shared = {
+  backgroundLight: 'var(--background)',
+  primary: 'var(--text)',
+  accent: 'var(--text)',
+  error: 'var(--text)',
   textTitle: 'var(--text)',
-  textBody: 'color-mix(in lab, var(--text) 80%, transparent)',
-  textLight: 'color-mix(in lab, var(--text) 60%, transparent)',
+  textBody: 'var(--text)',
+  textLight: 'var(--text)',
+  dither:
+    'conic-gradient(at 2px 2px, transparent 75%, var(--text) 0) 0 0 / 4px 4px',
+  desktop:
+    'conic-gradient(at 2px 2px, transparent 75%, var(--text) 0) 0 0 / 8px 8px, conic-gradient(at 2px 2px, transparent 75%, var(--text) 0) 4px 4px / 8px 8px',
+};
+
+const dark = {
+  background: 'var(--black)',
+  text: 'var(--white)',
+  ...shared,
 };
 
 const light = {
-  background: 'oklch(96.12% 0 0)',
-  backgroundLight: 'var(--white)',
-  primary: 'var(--black)',
-  accent: 'oklch(84.42% 0.19 202.24)',
-  error: 'oklch(63.17% 0.259 25.41)',
+  background: 'var(--white)',
   text: 'var(--black)',
-  textTitle: 'color-mix(in lab, var(--text) 90%, transparent)',
-  textBody: 'color-mix(in lab, var(--text) 75%, transparent)',
-  textLight: 'color-mix(in lab, var(--text) 55%, transparent)',
+  ...shared,
 };
 
 export const tokens = {

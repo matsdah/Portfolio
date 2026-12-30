@@ -30,4 +30,5 @@ _______________________________________________________________________________
 
 FONTS
 
-Gotham
+Jersey 15 by Sarah Cadigan-Fried
+Geist Pixel by Vercel

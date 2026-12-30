@@ -1,3 +1,11 @@
 .home {
-  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space3XL);
+  padding: calc(var(--barHeight) + var(--spaceM)) var(--spaceM) 0;
+
+  @media (--mediaMobile) {
+    gap: var(--spaceXL);
+    padding: calc(var(--barHeight) + var(--spaceS)) var(--spaceS) 0;
+  }
 }

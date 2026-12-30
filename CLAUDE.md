@@ -31,9 +31,18 @@ Remix flat file routes in `app/routes`, except `/`, which is registered manually
 
 `functions/[[path]].js` is the Cloudflare Pages entry that serves the Remix server build.
 
+### Design
+
+The site is a one-bit desktop, after early Macintosh software: pure black and white, 2px lines, and greys made only from dot patterns (the `--dither` and `--desktop` tokens). Content sits in `components/window` windows, and the dark theme swaps the two colors. Don't add greys, blurs, gradients or rounded cards. Artwork is original; don't copy Apple's icons or logo.
+
+- The homepage opens with a working paint program: `routes/home/paint.jsx` handles input and `paint-engine.js` does the drawing on a one-bit picture. Its opening scenes are `assets/scene.png` and `scene-small.png`, lined up with the bottom right corner.
+- `components/dither-image` turns photos and screenshots into black and white dots in the browser, with a checkbox to show the original.
+- Icons drawn as text live in `components/pixel-icon/bitmaps.js` (`<PixelIcon icon="bomb" />`).
+- Canvas pixels are sized with `pixelSize()` from `~/utils/style`, so they cover whole device pixels on scaled displays.
+
 ### Projects
 
-The homepage projects section is driven by `app/projects.js`, currently empty. While it is empty the section, its navbar link and the Draco prefetch are all skipped. Each entry has a `key` matching its text in `home.projects` in `app/i18n/translations.js`. `layouts/project`, `carousel`, `segmented-control`, `table` and `list` have no users at the moment; they are kept as building blocks for project pages.
+The homepage projects are driven by `app/projects.js`, which also fills the Projects menu; if it is empty the menu is hidden. Each entry has a `key` matching its text in `home.projects` in `app/i18n/translations.js`. `layouts/project`, `image`, `model`, `carousel`, `segmented-control`, `table` and `list` have no users at the moment; they are kept as building blocks for project pages and still have the look of the original design.
 
 ### Languages
 
@@ -44,7 +53,8 @@ To translate another page, add its text to both languages, add a `routes/es.<pag
 ### Theming and CSS
 
 - Design tokens are defined in JS in `app/components/theme-provider/theme.js`. `theme-provider.jsx` turns them into CSS custom properties, which `root.jsx` injects inline as `themeStyles`. Use them in CSS as `var(--spaceM)`, `var(--textBody)`, etc., or import `tokens` when JS needs the values.
-- The active theme is a `data-theme` attribute. It is stored in the `__session` cookie: read in the `root.jsx` loader, written by `routes/api.set-theme.js`. The cookie config is duplicated in both files and must match. A nested `ThemeProvider` renders a wrapper element to override the theme for a subtree.
+- Titles and controls use Jersey 15 (`--fontStackDisplay`) and body text uses Geist Pixel (`--fontStack`). Both have one weight and an Open Font License.
+- The active theme is a `data-theme` attribute, light by default. It is stored in the `__session` cookie: read in the `root.jsx` loader, written by `routes/api.set-theme.js`. The cookie config is duplicated in both files and must match. A nested `ThemeProvider` renders a wrapper element to override the theme for a subtree.
 - Cascade layers are ordered `theme, base, components, layout`. Shared components' CSS goes in `@layer components` and layouts' in `@layer layout`. Route CSS modules are unlayered, so they override both.
 - Breakpoints exist twice: `media` in `app/utils/style.js` (JS) and the `@custom-media` rules in `app/global.module.css` (CSS, e.g. `@media (--mediaMobile)`). Keep them in sync.
 - Dynamic styles are passed as custom properties with `cssProps({ delay: 300 })` from `~/utils/style`, which adds the units (`ms` for `delay`, otherwise `px`). State is exposed to CSS through `data-*` attributes; join class names with `classes()`.
@@ -55,14 +65,14 @@ To translate another page, add its text to both languages, add a `routes/es.<pag
 
 ### 3D
 
-- WebGL components (`displacement-sphere`, `model`, `carousel`) use Three.js imperatively through refs, not react-three-fiber. Pages load them with `lazy()` inside `Suspense`; the home page also gates them on `useHydrated` so they render only on the client.
+- No page uses 3D at the moment. The WebGL components (`model`, `carousel`) use Three.js imperatively through refs, not react-three-fiber. Load them with `lazy()` inside `Suspense`, and only on the client with `useHydrated`.
 - Load assets with the shared `modelLoader` / `textureLoader` in `app/utils/three.js`, and dispose with its `cleanScene` / `cleanRenderer` / `removeLights` helpers on unmount.
-- Device mockups on the home page are configured in `components/model/device-models.js`, with screen textures passed as `srcSet` strings.
+- Device mockups are configured in `components/model/device-models.js`, with screen textures passed as `srcSet` strings.
 
 ### Conventions
 
 - Import from `~/`, which maps to `app/`.
 - Components live in `components/<name>/` with `<name>.jsx`, `<name>.module.css`, an `index.js` re-export and usually a `<name>.stories.jsx`.
 - Icons are symbols in the `components/icon/icons.svg` sprite, used as `<Icon icon="name" />`. `manifest.json` in the same folder only feeds the storybook, so update both when adding one.
-- Site identity (name, URL, social links) comes from `app/config.json`, and roles from `app/i18n/translations.js`; social links with an empty URL are hidden. The name is also hardcoded in the profile text in `translations.js`, `public/` (`manifest.json`, `humans.txt`), `package.json` and `.storybook/`. The logo path is duplicated in `components/monogram/monogram.jsx`, `public/favicon.svg` and `public/icon.svg`, and rasterised in the `public/` icons.
+- Site identity (name, URL, social links) comes from `app/config.json`, and roles from `app/i18n/translations.js`; social links with an empty URL are hidden. The name is also hardcoded in the profile text in `translations.js`, `public/` (`manifest.json`, `humans.txt`), `package.json` and `.storybook/`. The logo is drawn in `components/monogram/monogram-bitmap.js`, and duplicated in `public/favicon.svg`, `public/icon.svg` and the `public/` icons. `public/social-image.png` and `site-preview.png` are screenshots of the homepage.
 - The site address (`https://mateoandrioli.pages.dev`) is set in `config.json`, `sitemap.xml`, `robots.txt`, `package.json`, `README.md` and `.storybook/`. Change it in all of them when a custom domain is added.

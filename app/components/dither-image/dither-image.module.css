@@ -1,0 +1,77 @@
+@layer components {
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .frame {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: var(--ratio);
+    border: var(--line) solid var(--text);
+    background: var(--dither), var(--background);
+  }
+
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+
+    [data-color='true'] > & {
+      opacity: 1;
+    }
+  }
+
+  .canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    image-rendering: pixelated;
+
+    &:not([data-drawn]),
+    [data-color='true'] > & {
+      display: none;
+    }
+  }
+
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spaceS);
+    min-height: 44px;
+    font-family: var(--fontStackDisplay);
+    font-size: var(--fontSizeUi);
+    line-height: 1;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .checkbox {
+    width: 18px;
+    height: 18px;
+    border: var(--line) solid var(--text);
+    background: var(--background);
+    cursor: pointer;
+
+    &:checked {
+      /* Crossed box */
+      background: linear-gradient(
+            45deg,
+            transparent calc(50% - 1.5px),
+            var(--text) 0 calc(50% + 1.5px),
+            transparent 0
+          )
+          no-repeat,
+        linear-gradient(
+            -45deg,
+            transparent calc(50% - 1.5px),
+            var(--text) 0 calc(50% + 1.5px),
+            transparent 0
+          )
+          no-repeat;
+    }
+  }
+}

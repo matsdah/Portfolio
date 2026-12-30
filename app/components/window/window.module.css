@@ -1,0 +1,78 @@
+@layer components {
+  .window {
+    position: relative;
+    background: var(--background);
+    border: var(--line) solid var(--text);
+    box-shadow: var(--line) var(--line) 0 var(--text);
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  .titleBar {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 4px;
+    /* Six ruled lines either side of the title */
+    background: repeating-linear-gradient(var(--text) 0 2px, transparent 2px 4px)
+      content-box;
+    border-bottom: var(--line) solid var(--text);
+    cursor: default;
+
+    .window:has(> [hidden]) & {
+      border-bottom: 0;
+    }
+  }
+
+  .box {
+    justify-self: start;
+    align-self: stretch;
+    position: relative;
+    width: 34px;
+    margin: -6px 0;
+    cursor: pointer;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 50% auto auto 8px;
+      width: 22px;
+      height: 22px;
+      translate: 0 -50%;
+      background: var(--background);
+      border: solid var(--background);
+      border-width: 0 4px;
+      box-shadow: inset 0 0 0 var(--line) var(--text);
+    }
+
+    &:active::before,
+    &[aria-expanded='false']::before {
+      background: linear-gradient(var(--text) 0 0) center / 6px 6px no-repeat
+        var(--background);
+    }
+
+    &:focus-visible {
+      outline-offset: -4px;
+    }
+  }
+
+  .title {
+    justify-self: center;
+    padding: 0 var(--spaceS);
+    font-family: var(--fontStackDisplay);
+    font-size: var(--fontSizeUi);
+    font-weight: var(--fontWeightRegular);
+    line-height: 24px;
+    text-align: center;
+    color: var(--text);
+    background: var(--background);
+  }
+
+  /* Important so it also beats the layout that pages give the body */
+  .body[hidden] {
+    display: none !important;
+  }
+}

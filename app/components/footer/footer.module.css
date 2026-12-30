@@ -1,15 +1,13 @@
 @layer components {
   .footer {
-    --lineHeightBody: 1.1;
-
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
     justify-content: center;
-    width: 100vw;
-    padding: var(--space3XL) var(--spaceL);
-    z-index: var(--zIndex2);
-    position: relative;
-    color: var(--textLight);
+    width: 100%;
+    padding: var(--space2XL) var(--spaceM);
+
+    & > * {
+      padding: var(--spaceXS) var(--spaceS);
+      background: var(--background);
+    }
   }
 }

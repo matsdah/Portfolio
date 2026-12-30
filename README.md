@@ -5,7 +5,7 @@
 
 [![Site preview](/public/site-preview.png)](https://mateoandrioli.pages.dev)
 
-My design portfolio to showcase a few projects. Built with [Remix](https://remix.run/), [Three.js](https://threejs.org/), and [Framer Motion](https://www.framer.com/motion/). View the [live site](https://mateoandrioli.pages.dev).
+My design portfolio to showcase a few projects. Built with [Remix](https://remix.run/) and drawn in one-bit black and white, with a small paint program on the homepage. View the [live site](https://mateoandrioli.pages.dev).
 
 ## Install & run
 
@@ -42,12 +42,6 @@ The design and original code are by [Hamish Williams](https://github.com/HamishM
 My photo, logo and personal details are not covered by that license, so please replace them with your own.
 
 ## FAQs
-
-<details>
-  <summary>How do I change the color on the <code>DisplacementSphere</code> (blobby rotating thing in the background).</summary>
-  
-  You'll need to edit the fragment shader. [Check out this issue for more details](https://github.com/HamishMW/portfolio/issues/19#issuecomment-870996615).
-</details>
 
 <details>
   <summary>How do I get the contact form to work?</summary>

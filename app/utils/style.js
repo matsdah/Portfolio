@@ -78,3 +78,12 @@ export function cssProps(props, style = {}) {
 export function classes(...classes) {
   return classes.filter(Boolean).join(' ');
 }
+
+/**
+ * Size in css px of an artwork pixel that's about `size` px wide, rounded to whole
+ * device pixels so dithered patterns stay even on scaled displays
+ */
+export function pixelSize(size) {
+  const ratio = window.devicePixelRatio || 1;
+  return Math.max(1, Math.round(size * ratio)) / ratio;
+}

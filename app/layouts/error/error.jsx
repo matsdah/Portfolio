@@ -1,164 +1,54 @@
-import notFoundPoster from '~/assets/notfound.jpg';
-import notFoundVideo from '~/assets/notfound.mp4';
-import flatlinePoster from '~/assets/flatline.png';
-import flatlineVideo from '~/assets/flatline.mp4';
 import { Button } from '~/components/button';
-import { DecoderText } from '~/components/decoder-text';
-import { Heading } from '~/components/heading';
+import { PixelIcon } from '~/components/pixel-icon';
 import { Text } from '~/components/text';
-import { Transition } from '~/components/transition';
 import { useI18n } from '~/i18n';
 import styles from './error.module.css';
-import { Image } from '~/components/image';
-import flatlineSkull from './error-flatline.svg';
 
 export function Error({ error }) {
   const { t, localize } = useI18n();
-  const flatlined = !error.status;
+  const { status } = error;
 
-  const getMessage = () => {
-    switch (error.status) {
+  const getText = () => {
+    switch (status) {
       case 404:
-        return {
-          summary: t.error.notFoundSummary,
-          message: t.error.notFoundMessage,
-        };
+        return { title: t.error.notFoundTitle, message: t.error.notFoundMessage };
       case 405:
-        return {
-          summary: t.error.methodSummary,
-          message: error.data,
-        };
+        return { title: t.error.methodTitle, message: t.error.methodMessage };
       default:
-        return {
-          summary: t.error.defaultSummary,
-          message: error.statusText || error.data || error.toString(),
-        };
+        return { title: t.error.defaultTitle, message: t.error.defaultMessage };
     }
   };
 
-  const { summary, message } = getMessage();
+  const { title, message } = getText();
 
   return (
-    <section className={styles.page}>
-      {flatlined && (
-        <style
-          dangerouslySetInnerHTML={{
-            __html: `
-            [data-theme='dark'] {
-              --primary: oklch(69.27% 0.242 25.41);
-              --accent: oklch(69.27% 0.242 25.41);
-            }
-            [data-theme='light'] {
-              --primary: oklch(56.29% 0.182 26.5);
-              --accent: oklch(56.29% 0.182 26.5);
-            }
-          `,
-          }}
-        />
-      )}
-      <Transition in>
-        {({ visible }) => (
-          <>
-            <div className={styles.details}>
-              <div className={styles.text}>
-                {!flatlined && (
-                  <Heading
-                    className={styles.title}
-                    data-visible={visible}
-                    level={0}
-                    weight="bold"
-                  >
-                    {error.status}
-                  </Heading>
-                )}
-                {flatlined && (
-                  <Heading
-                    className={styles.titleFlatline}
-                    data-visible={visible}
-                    level={2}
-                    as="h1"
-                  >
-                    <svg width="60" height="80" viewBox="0 0 60 80">
-                      <use href={`${flatlineSkull}#skull`} />
-                    </svg>
-                    <DecoderText text={t.error.flatlined} start={visible} delay={300} />
-                  </Heading>
-                )}
-                {!flatlined && (
-                  <Heading
-                    aria-hidden
-                    className={styles.subheading}
-                    data-visible={visible}
-                    as="h2"
-                    level={4}
-                  >
-                    <DecoderText text={summary} start={visible} delay={300} />
-                  </Heading>
-                )}
-                <Text className={styles.description} data-visible={visible} as="p">
-                  {message}
-                </Text>
-                {flatlined ? (
-                  <Button
-                    secondary
-                    iconHoverShift
-                    className={styles.button}
-                    data-visible={visible}
-                    href="https://www.youtube.com/watch?v=EuQzHGcsjlA"
-                    icon="chevron-right"
-                  >
-                    {t.error.emotionalSupport}
-                  </Button>
-                ) : (
-                  <Button
-                    secondary
-                    iconHoverShift
-                    className={styles.button}
-                    data-visible={visible}
-                    href={localize('/')}
-                    icon="chevron-right"
-                  >
-                    {t.backToHomepage}
-                  </Button>
-                )}
-              </div>
-            </div>
-
-            <div className={styles.videoContainer} data-visible={visible}>
-              <Image
-                reveal
-                cover
-                noPauseButton
-                delay={600}
-                className={styles.video}
-                src={flatlined ? flatlineVideo : notFoundVideo}
-                placeholder={flatlined ? flatlinePoster : notFoundPoster}
-              />
-              {flatlined ? (
-                <a
-                  className={styles.credit}
-                  data-visible={visible}
-                  href="https://www.imdb.com/title/tt0318871/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t.error.animationFrom} Berserk (1997)
-                </a>
-              ) : (
-                <a
-                  className={styles.credit}
-                  data-visible={visible}
-                  href="https://www.imdb.com/title/tt0113568/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t.error.animationFrom} Ghost in the Shell (1995)
-                </a>
-              )}
-            </div>
-          </>
-        )}
-      </Transition>
+    <section className={styles.page} aria-labelledby="error-title">
+      <div className={styles.dialog}>
+        <div className={styles.content}>
+          <PixelIcon icon="bomb" className={styles.icon} />
+          <div className={styles.text}>
+            <h1 className={styles.title} id="error-title">
+              {title}
+            </h1>
+            <Text as="p">{message}</Text>
+            {status && (
+              <Text as="p">
+                {t.error.code} = {status}
+              </Text>
+            )}
+          </div>
+          <div className={styles.actions}>
+            {!status && (
+              <Button secondary onClick={() => window.location.reload()}>
+                {t.error.retry}
+              </Button>
+            )}
+            <Button href={localize('/')} reloadDocument={!status}>
+              {t.backToHomepage}
+            </Button>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

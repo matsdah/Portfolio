@@ -1,4 +1,5 @@
 import { useRouteError } from '@remix-run/react';
+import config from '~/config.json';
 import { Error } from '~/layouts/error';
 
 export async function loader() {
@@ -6,7 +7,7 @@ export async function loader() {
 }
 
 export const meta = () => {
-  return [{ title: '404 | Redacted' }];
+  return [{ title: `${config.name} | 404` }];
 };
 
 export function ErrorBoundary() {

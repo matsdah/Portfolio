@@ -17,7 +17,6 @@ export const Button = forwardRef(({ href, ...rest }, ref) => {
 
   return (
     <ButtonContent
-      unstable_viewTransition
       as={Link}
       prefetch="intent"
       to={href}
@@ -37,7 +36,6 @@ const ButtonContent = forwardRef(
       loadingText = 'loading',
       icon,
       iconEnd,
-      iconHoverShift,
       iconOnly,
       children,
       rel,
@@ -69,8 +67,6 @@ const ButtonContent = forwardRef(
         {!!icon && (
           <Icon
             className={styles.icon}
-            data-start={!iconOnly}
-            data-shift={iconHoverShift}
             icon={icon}
           />
         )}
@@ -78,8 +74,6 @@ const ButtonContent = forwardRef(
         {!!iconEnd && (
           <Icon
             className={styles.icon}
-            data-end={!iconOnly}
-            data-shift={iconHoverShift}
             icon={iconEnd}
           />
         )}

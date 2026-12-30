@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { ThemeProvider, themeStyles } from '../app/components/theme-provider';
 import '../app/reset.module.css';
 import '../app/global.module.css';
@@ -15,9 +16,11 @@ export const decorators = [
     return (
       <ThemeProvider theme={theme}>
         <style>{themeStyles}</style>
-        <div id="story-root" className="storyRoot">
-          <Story />
-        </div>
+        <MemoryRouter>
+          <div id="story-root" className="storyRoot">
+            <Story />
+          </div>
+        </MemoryRouter>
       </ThemeProvider>
     );
   },
@@ -27,7 +30,7 @@ export const globalTypes = {
   theme: {
     name: 'Theme',
     description: 'Global theme for components',
-    defaultValue: 'dark',
+    defaultValue: 'light',
     toolbar: {
       icon: 'paintbrush',
       items: ['light', 'dark'],

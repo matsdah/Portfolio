@@ -7,13 +7,12 @@ import {
   useFetcher,
   useLoaderData,
   useLocation,
-  useNavigation,
   useRouteError,
 } from '@remix-run/react';
 import { createCookieSessionStorage, json } from '@remix-run/cloudflare';
 import { ThemeProvider, themeStyles } from '~/components/theme-provider';
-import GothamBook from '~/assets/fonts/gotham-book.woff2';
-import GothamMedium from '~/assets/fonts/gotham-medium.woff2';
+import GeistPixel from '~/assets/fonts/geist-pixel.woff2';
+import Jersey15 from '~/assets/fonts/jersey-15.woff2';
 import { useEffect } from 'react';
 import { Error } from '~/layouts/error';
 import { VisuallyHidden } from '~/components/visually-hidden';
@@ -28,14 +27,14 @@ import './global.module.css';
 export const links = () => [
   {
     rel: 'preload',
-    href: GothamMedium,
+    href: Jersey15,
     as: 'font',
     type: 'font/woff2',
     crossOrigin: '',
   },
   {
     rel: 'preload',
-    href: GothamBook,
+    href: GeistPixel,
     as: 'font',
     type: 'font/woff2',
     crossOrigin: '',
@@ -67,7 +66,7 @@ export const loader = async ({ request, context }) => {
   });
 
   const session = await getSession(request.headers.get('Cookie'));
-  const theme = session.get('theme') || 'dark';
+  const theme = session.get('theme') || 'light';
 
   return json(
     { canonicalUrl, theme },
@@ -82,7 +81,6 @@ export const loader = async ({ request, context }) => {
 export default function App() {
   let { canonicalUrl, theme } = useLoaderData();
   const fetcher = useFetcher();
-  const { state } = useNavigation();
   const { pathname } = useLocation();
   const { lang, t } = useI18n();
 
@@ -109,8 +107,7 @@ export default function App() {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        {/* Theme color doesn't support oklch so I'm hard coding these hexes for now */}
-        <meta name="theme-color" content={theme === 'dark' ? '#111' : '#F2F2F2'} />
+        <meta name="theme-color" content={theme === 'dark' ? '#000' : '#fff'} />
         <meta
           name="color-scheme"
           content={theme === 'light' ? 'light dark' : 'dark light'}
@@ -118,6 +115,9 @@ export default function App() {
         <style dangerouslySetInnerHTML={{ __html: themeStyles }} />
         <Meta />
         <Links />
+        <noscript>
+          <style>{'[data-dither-original] { opacity: 1 !important; }'}</style>
+        </noscript>
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:url" content={canonicalUrl} />
         {hasTranslation(pathname) &&
@@ -141,7 +141,6 @@ export default function App() {
             id="main-content"
             className={styles.container}
             tabIndex={-1}
-            data-loading={state === 'loading'}
           >
             <Outlet />
           </main>
@@ -162,13 +161,13 @@ export function ErrorBoundary() {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#111" />
-        <meta name="color-scheme" content="dark light" />
+        <meta name="theme-color" content="#fff" />
+        <meta name="color-scheme" content="light dark" />
         <style dangerouslySetInnerHTML={{ __html: themeStyles }} />
         <Meta />
         <Links />
       </head>
-      <body data-theme="dark">
+      <body data-theme="light">
         <Error error={error} />
         <ScrollRestoration />
         <Scripts />
