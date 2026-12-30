@@ -8,8 +8,8 @@ export default {
 
 export const Portrait = () => (
   <StoryContainer>
-    <div style={{ width: 320 }}>
-      <DitherImage photo src={profileImg} width={480} height={640} alt="Portrait" />
+    <div style={{ width: 240 }}>
+      <DitherImage photo src={profileImg} width={480} height={720} alt="Portrait" />
     </div>
   </StoryContainer>
 );

@@ -6,7 +6,7 @@
 
 .body {
   display: grid;
-  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  grid-template-columns: 240px minmax(0, 1fr);
   gap: var(--space2XL);
   padding: var(--spaceL);
 
@@ -15,6 +15,11 @@
     gap: var(--spaceS);
     padding: 14px;
   }
+}
+
+.portrait {
+  width: 100%;
+  max-width: 240px;
 }
 
 .content {

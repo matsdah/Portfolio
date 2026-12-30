@@ -21,11 +21,12 @@ export const Profile = ({ id }) => {
     >
       <DitherImage
         photo
-        srcSet={`${profileImg} 480w, ${profileImgLarge} 810w`}
+        className={styles.portrait}
+        srcSet={`${profileImg} 480w, ${profileImgLarge} 960w`}
         src={profileImg}
-        sizes="(max-width: 696px) 90vw, 340px"
-        width={810}
-        height={1080}
+        sizes="240px"
+        width={960}
+        height={1440}
         alt={profile.imageAlt}
       />
       <div className={styles.content}>
