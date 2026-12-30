@@ -21,7 +21,7 @@ There is no test suite and no lint/format script. ESLint is configured, so run `
 
 Node must be `>=19.9.0` (`package.json` engines). `.node-version` pins `22.12.0`. Node 19 meets that range, but the locked Vite version rejects it. `.npmrc` sets `legacy-peer-deps=true`.
 
-Env vars go in `.dev.vars` (copy `.dev.vars.example`) and are read in loaders/actions through `context.cloudflare.env`, not `process.env`. In production they are set in the Cloudflare dashboard. The contact form needs the AWS SES credentials and is hidden behind `contactForm` in `app/config.json`; while that is `false` the contact page shows a LinkedIn button instead; the theme cookie uses `SESSION_SECRET`.
+Env vars go in `.dev.vars` (copy `.dev.vars.example`) and are read in loaders/actions through `context.cloudflare.env`, not `process.env`. In production they are set in the Cloudflare dashboard. The contact form sends through Resend (`RESEND_API_KEY`, `EMAIL`, optional `FROM_EMAIL`) and is hidden behind `contactForm` in `app/config.json`; while that is `false` the contact page shows a LinkedIn button instead; the theme cookie uses `SESSION_SECRET`.
 
 ## Architecture
 
@@ -65,4 +65,4 @@ To translate another page, add its text to both languages, add a `routes/es.<pag
 - Components live in `components/<name>/` with `<name>.jsx`, `<name>.module.css`, an `index.js` re-export and usually a `<name>.stories.jsx`.
 - Icons are symbols in the `components/icon/icons.svg` sprite, used as `<Icon icon="name" />`. `manifest.json` in the same folder only feeds the storybook, so update both when adding one.
 - Site identity (name, URL, social links) comes from `app/config.json`, and roles from `app/i18n/translations.js`; social links with an empty URL are hidden. The name is also hardcoded in the profile text in `translations.js`, `public/` (`manifest.json`, `humans.txt`), `package.json` and `.storybook/`. The logo path is duplicated in `components/monogram/monogram.jsx`, `public/favicon.svg` and `public/icon.svg`, and rasterised in the `public/` icons.
-- The site address (`https://mateoandrioli.pages.dev`) is set in `config.json`, `sitemap.xml`, `package.json`, `README.md` and `.storybook/`. Change it in all of them when a custom domain is added.
+- The site address (`https://mateoandrioli.pages.dev`) is set in `config.json`, `sitemap.xml`, `robots.txt`, `package.json`, `README.md` and `.storybook/`. Change it in all of them when a custom domain is added.

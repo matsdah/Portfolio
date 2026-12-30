@@ -17,7 +17,6 @@ import { baseMeta } from '~/utils/meta';
 import config from '~/config.json';
 import { Form, useActionData, useNavigation } from '@remix-run/react';
 import { json } from '@remix-run/cloudflare';
-import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses';
 import styles from './contact.module.css';
 
 export const meta = ({ location }) => {
@@ -27,17 +26,10 @@ export const meta = ({ location }) => {
 
 const MAX_EMAIL_LENGTH = 512;
 const MAX_MESSAGE_LENGTH = 4096;
-const EMAIL_PATTERN = /(.+)@(.+){2,}\.(.+){2,}/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function action({ context, request }) {
-  const ses = new SESClient({
-    region: 'us-east-1',
-    credentials: {
-      accessKeyId: context.cloudflare.env.AWS_ACCESS_KEY_ID,
-      secretAccessKey: context.cloudflare.env.AWS_SECRET_ACCESS_KEY,
-    },
-  });
-
+  const { RESEND_API_KEY, EMAIL, FROM_EMAIL } = context.cloudflare.env;
   const formData = await request.formData();
   const isBot = String(formData.get('name'));
   const email = String(formData.get('email'));
@@ -69,31 +61,35 @@ export async function action({ context, request }) {
     return json({ errors });
   }
 
-  // Send email via Amazon SES
-  await ses.send(
-    new SendEmailCommand({
-      Destination: {
-        ToAddresses: [context.cloudflare.env.EMAIL],
+  // Send email via Resend. Its shared address can only send to the account owner's email
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
       },
-      Message: {
-        Body: {
-          Text: {
-            Data: `From: ${email}\n\n${message}`,
-          },
-        },
-        Subject: {
-          Data: `Portfolio message from ${email}`,
-        },
-      },
-      Source: `Portfolio <${context.cloudflare.env.FROM_EMAIL}>`,
-      ReplyToAddresses: [email],
-    })
-  );
+      body: JSON.stringify({
+        from: `Portfolio <${FROM_EMAIL || 'onboarding@resend.dev'}>`,
+        to: [EMAIL],
+        reply_to: email,
+        subject: `Portfolio message from ${email}`,
+        text: `From: ${email}\n\n${message}`,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Resend responded with ${response.status}: ${await response.text()}`);
+    }
+  } catch (error) {
+    console.error(error);
+    return json({ errors: { send: text.send } });
+  }
 
   return json({ success: true });
 }
 
-// The form needs the AWS SES credentials, so it's only shown when enabled in the config
+// The form needs the Resend credentials, so it's only shown when enabled in the config
 export const Contact = () => (config.contactForm ? <ContactForm /> : <ContactLink />);
 
 const ContactLink = () => {
@@ -229,6 +225,7 @@ const ContactForm = () => {
                       <Icon className={styles.formErrorIcon} icon="error" />
                       {actionData?.errors?.email}
                       {actionData?.errors?.message}
+                      {actionData?.errors?.send}
                     </div>
                   </div>
                 </div>

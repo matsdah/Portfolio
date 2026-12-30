@@ -45,6 +45,7 @@ const en = {
     errors: {
       email: 'Please enter a valid email address.',
       message: 'Please enter a message.',
+      send: 'Your message couldn’t be sent. Please try again later.',
       emailLength: max => `Email address must be shorter than ${max} characters.`,
       messageLength: max => `Message must be shorter than ${max} characters.`,
     },
@@ -108,6 +109,7 @@ const es = {
     errors: {
       email: 'El email no es válido.',
       message: 'El mensaje no puede estar vacío.',
+      send: 'No se pudo enviar el mensaje. Se puede volver a intentar más tarde.',
       emailLength: max => `El email debe tener menos de ${max} caracteres.`,
       messageLength: max => `El mensaje debe tener menos de ${max} caracteres.`,
     },

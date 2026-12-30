@@ -35,11 +35,11 @@ I've set up the site using Cloudflare for hosting. Deploy the site to Cloudflare
 npm run deploy
 ```
 
-## Permissions
+## Credits
 
-I'm cool with anyone using the code or parts of the code for their own site, it is open source so people can learn from it and adapt it. However, I would encourage you to modify the theme and components it to make it your own. If you are using the site's design largely unmodified, I'd appreciate being credited as the designer of the website.
+The design and original code are by [Hamish Williams](https://github.com/HamishMW/portfolio), shared under the MIT license in [LICENSE](LICENSE). If you reuse the design largely unmodified, please credit Hamish as its designer.
 
-I do not give permission to present any of my projects as your own (this is being actively used as my portfolio site and these are my real projects I've worked on).
+My photo, logo and personal details are not covered by that license, so please replace them with your own.
 
 ## FAQs
 
@@ -52,5 +52,5 @@ I do not give permission to present any of my projects as your own (this is bein
 <details>
   <summary>How do I get the contact form to work?</summary>
   
-  To get the contact form working create an AWS account and set up SES (Simple Email service). Then plug in your details into `.dev.vars.example` and rename it to `.dev.vars`. You'll also need to add these as enviroment variables in the Cloudflare dashboard for it to work in production. Or if you don't mind sending through gmail use [nodemailer](https://nodemailer.com/) instead.
+  Create a free [Resend](https://resend.com) account and an API key. Copy `.dev.vars.example` to `.dev.vars` and add `RESEND_API_KEY` and `EMAIL`. For the live site, add the same two in the Cloudflare dashboard, under the Pages project's variables and secrets. Then set `contactForm` to `true` in `app/config.json` and deploy. Until you verify a domain in Resend, `EMAIL` has to be the address of your Resend account.
 </details>

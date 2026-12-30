@@ -119,6 +119,7 @@ export default function App() {
         <Meta />
         <Links />
         <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:url" content={canonicalUrl} />
         {hasTranslation(pathname) &&
           ['en', 'es'].map(hrefLang => (
             <link
