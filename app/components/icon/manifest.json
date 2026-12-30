@@ -55,7 +55,15 @@
     "width": 24,
     "height": 24
   },
-  "bluesky": {
+  "linkedin": {
+    "width": 24,
+    "height": 24
+  },
+  "spotify": {
+    "width": 24,
+    "height": 24
+  },
+  "instagram": {
     "width": 24,
     "height": 24
   }

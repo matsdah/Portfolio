@@ -40,6 +40,12 @@ An article is a single `app/routes/articles.<slug>.mdx` file with `title`, `abst
 - Images live in `public/static`. Each article expects `<slug>-og.jpg`, plus a `-placeholder.jpg` version of its banner.
 - MDX elements are mapped to site components in `app/layouts/post/post-markdown.jsx`.
 
+### Languages
+
+English is served at the root and Spanish under `/es`; the language comes only from the URL. Text for the navbar, home, contact and error pages is in `app/i18n/translations.js`. Read it with `useI18n()` in components, or `getTranslations(pathname)` in `meta` and actions, and wrap internal links in `localize()`.
+
+To translate another page, add its text to both languages, add a `routes/es.<page>.js` that re-exports the page module, and add its path to `translatedPaths` in `app/i18n/index.js` (this also drives the language toggle and `hreflang` tags). Articles, projects and the uses page are English only.
+
 ### Theming and CSS
 
 - Design tokens are defined in JS in `app/components/theme-provider/theme.js`. `theme-provider.jsx` turns them into CSS custom properties, which `root.jsx` injects inline as `themeStyles`. Use them in CSS as `var(--spaceM)`, `var(--textBody)`, etc., or import `tokens` when JS needs the values.
@@ -63,4 +69,5 @@ An article is a single `app/routes/articles.<slug>.mdx` file with `title`, `abst
 - Import from `~/`, which maps to `app/`.
 - Components live in `components/<name>/` with `<name>.jsx`, `<name>.module.css`, an `index.js` re-export and usually a `<name>.stories.jsx`.
 - Icons are symbols in the `components/icon/icons.svg` sprite, used as `<Icon icon="name" />`. `manifest.json` in the same folder only feeds the storybook, so update both when adding one.
-- Site identity (name, role, URL, social handles) comes from `app/config.json`, but the original author's details are also hardcoded in `routes/home/profile.jsx`, `routes/uses/uses.jsx`, `public/` (`manifest.json`, `humans.txt`, `sitemap.xml`) and `.storybook/`.
+- Site identity (name, URL, social links) comes from `app/config.json`, and roles from `app/i18n/translations.js`; social links with an empty URL are hidden. The name is also hardcoded in the profile text in `translations.js`, `public/` (`manifest.json`, `humans.txt`), `package.json` and `.storybook/`. The logo path is duplicated in `components/monogram/monogram.jsx`, `public/favicon.svg` and `public/icon.svg`, and rasterised in the `public/` icons and `app/assets/profile*.jpg`.
+- The projects, articles, uses page and `hamishw.com` URLs (`config.json`, `sitemap.xml`, `package.json`, `.storybook/`) still belong to the original author.

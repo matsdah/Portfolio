@@ -7,29 +7,30 @@ import { DecoderText } from '~/components/decoder-text';
 import { Heading } from '~/components/heading';
 import { Text } from '~/components/text';
 import { Transition } from '~/components/transition';
+import { useI18n } from '~/i18n';
 import styles from './error.module.css';
 import { Image } from '~/components/image';
 import flatlineSkull from './error-flatline.svg';
 
 export function Error({ error }) {
+  const { t, localize } = useI18n();
   const flatlined = !error.status;
 
   const getMessage = () => {
     switch (error.status) {
       case 404:
         return {
-          summary: 'Error: redacted',
-          message:
-            'This page could not be found. It either doesn’t exist or was deleted. Or perhaps you don’t exist and this webpage couldn’t find you.',
+          summary: t.error.notFoundSummary,
+          message: t.error.notFoundMessage,
         };
       case 405:
         return {
-          summary: 'Error: method denied',
+          summary: t.error.methodSummary,
           message: error.data,
         };
       default:
         return {
-          summary: 'Error: anomaly',
+          summary: t.error.defaultSummary,
           message: error.statusText || error.data || error.toString(),
         };
     }
@@ -80,7 +81,7 @@ export function Error({ error }) {
                     <svg width="60" height="80" viewBox="0 0 60 80">
                       <use href={`${flatlineSkull}#skull`} />
                     </svg>
-                    <DecoderText text="Flatlined" start={visible} delay={300} />
+                    <DecoderText text={t.error.flatlined} start={visible} delay={300} />
                   </Heading>
                 )}
                 {!flatlined && (
@@ -106,7 +107,7 @@ export function Error({ error }) {
                     href="https://www.youtube.com/watch?v=EuQzHGcsjlA"
                     icon="chevron-right"
                   >
-                    Emotional support
+                    {t.error.emotionalSupport}
                   </Button>
                 ) : (
                   <Button
@@ -114,10 +115,10 @@ export function Error({ error }) {
                     iconHoverShift
                     className={styles.button}
                     data-visible={visible}
-                    href="/"
+                    href={localize('/')}
                     icon="chevron-right"
                   >
-                    Back to homepage
+                    {t.backToHomepage}
                   </Button>
                 )}
               </div>
@@ -141,7 +142,7 @@ export function Error({ error }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Animation from Berserk (1997)
+                  {t.error.animationFrom} Berserk (1997)
                 </a>
               ) : (
                 <a
@@ -151,7 +152,7 @@ export function Error({ error }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Animation from Ghost in the Shell (1995)
+                  {t.error.animationFrom} Ghost in the Shell (1995)
                 </a>
               )}
             </div>

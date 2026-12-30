@@ -71,8 +71,33 @@
   }
 }
 
+/* Sized so the longest title in ~/i18n/translations fits the width of .text */
 .title {
+  --titleSize: calc((96 / 16) * 1rem);
+  --titleScale: 1;
+
   letter-spacing: -0.03em;
+  font-size: calc(var(--titleSize) * var(--titleScale));
+
+  &:lang(es) {
+    --titleScale: 0.86;
+  }
+
+  @media (--mediaDesktop) {
+    --titleSize: calc((86 / 16) * 1rem);
+  }
+
+  @media (--mediaLaptop) {
+    --titleSize: calc((72 / 16) * 1rem);
+  }
+
+  @media (--mediaTablet) {
+    --titleSize: 7vw;
+  }
+
+  @media (--mediaMobile) {
+    --titleSize: 8.4vw;
+  }
 }
 
 .row {

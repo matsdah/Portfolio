@@ -12,18 +12,16 @@ import { Transition } from '~/components/transition';
 import { useFormInput } from '~/hooks';
 import { useRef } from 'react';
 import { cssProps, msToNum, numToMs } from '~/utils/style';
+import { getTranslations, useI18n } from '~/i18n';
 import { baseMeta } from '~/utils/meta';
 import { Form, useActionData, useNavigation } from '@remix-run/react';
 import { json } from '@remix-run/cloudflare';
 import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses';
 import styles from './contact.module.css';
 
-export const meta = () => {
-  return baseMeta({
-    title: 'Contact',
-    description:
-      'Send me a message if you’re interested in discussing a project or if you just want to say hi',
-  });
+export const meta = ({ location }) => {
+  const { contact } = getTranslations(location.pathname);
+  return baseMeta({ title: contact.metaTitle, description: contact.metaDescription });
 };
 
 const MAX_EMAIL_LENGTH = 512;
@@ -44,25 +42,26 @@ export async function action({ context, request }) {
   const email = String(formData.get('email'));
   const message = String(formData.get('message'));
   const errors = {};
+  const { errors: text } = getTranslations(new URL(request.url).pathname).contact;
 
   // Return without sending if a bot trips the honeypot
   if (isBot) return json({ success: true });
 
   // Handle input validation on the server
   if (!email || !EMAIL_PATTERN.test(email)) {
-    errors.email = 'Please enter a valid email address.';
+    errors.email = text.email;
   }
 
   if (!message) {
-    errors.message = 'Please enter a message.';
+    errors.message = text.message;
   }
 
   if (email.length > MAX_EMAIL_LENGTH) {
-    errors.email = `Email address must be shorter than ${MAX_EMAIL_LENGTH} characters.`;
+    errors.email = text.emailLength(MAX_EMAIL_LENGTH);
   }
 
   if (message.length > MAX_MESSAGE_LENGTH) {
-    errors.message = `Message must be shorter than ${MAX_MESSAGE_LENGTH} characters.`;
+    errors.message = text.messageLength(MAX_MESSAGE_LENGTH);
   }
 
   if (Object.keys(errors).length > 0) {
@@ -94,6 +93,7 @@ export async function action({ context, request }) {
 }
 
 export const Contact = () => {
+  const { t, localize } = useI18n();
   const errorRef = useRef();
   const email = useFormInput('');
   const message = useFormInput('');
@@ -119,7 +119,7 @@ export const Contact = () => {
               as="h1"
               style={getDelay(tokens.base.durationXS, initDelay, 0.3)}
             >
-              <DecoderText text="Say hello" start={status !== 'exited'} delay={300} />
+              <DecoderText text={t.contact.title} start={status !== 'exited'} delay={300} />
             </Heading>
             <Divider
               className={styles.divider}
@@ -139,7 +139,7 @@ export const Contact = () => {
               data-status={status}
               style={getDelay(tokens.base.durationXS, initDelay)}
               autoComplete="email"
-              label="Your email"
+              label={t.contact.email}
               type="email"
               name="email"
               maxLength={MAX_EMAIL_LENGTH}
@@ -152,7 +152,7 @@ export const Contact = () => {
               data-status={status}
               style={getDelay(tokens.base.durationS, initDelay)}
               autoComplete="off"
-              label="Message"
+              label={t.contact.message}
               name="message"
               maxLength={MAX_MESSAGE_LENGTH}
               {...message}
@@ -188,11 +188,11 @@ export const Contact = () => {
               style={getDelay(tokens.base.durationM, initDelay)}
               disabled={sending}
               loading={sending}
-              loadingText="Sending..."
+              loadingText={t.contact.sending}
               icon="send"
               type="submit"
             >
-              Send message
+              {t.contact.submit}
             </Button>
           </Form>
         )}
@@ -206,7 +206,7 @@ export const Contact = () => {
               className={styles.completeTitle}
               data-status={status}
             >
-              Message Sent
+              {t.contact.successTitle}
             </Heading>
             <Text
               size="l"
@@ -215,7 +215,7 @@ export const Contact = () => {
               data-status={status}
               style={getDelay(tokens.base.durationXS)}
             >
-              I’ll get back to you within a couple days, sit tight
+              {t.contact.successMessage}
             </Text>
             <Button
               secondary
@@ -223,10 +223,10 @@ export const Contact = () => {
               className={styles.completeButton}
               data-status={status}
               style={getDelay(tokens.base.durationM)}
-              href="/"
+              href={localize('/')}
               icon="chevron-right"
             >
-              Back to homepage
+              {t.backToHomepage}
             </Button>
           </div>
         )}

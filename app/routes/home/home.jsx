@@ -16,7 +16,7 @@ import { Intro } from './intro';
 import { Profile } from './profile';
 import { ProjectSummary } from './project-summary';
 import { useEffect, useRef, useState } from 'react';
-import config from '~/config.json';
+import { getTranslations, useI18n } from '~/i18n';
 import styles from './home.module.css';
 
 // Prefetch draco decoader wasm
@@ -39,14 +39,14 @@ export const links = () => {
   ];
 };
 
-export const meta = () => {
-  return baseMeta({
-    title: 'Designer + Developer',
-    description: `Design portfolio of ${config.name} — a product designer working on web & mobile apps with a focus on motion, experience design, and accessibility.`,
-  });
+export const meta = ({ location }) => {
+  const { home } = getTranslations(location.pathname);
+  return baseMeta({ title: home.metaTitle, description: home.metaDescription });
 };
 
 export const Home = () => {
+  const { t } = useI18n();
+  const { projects } = t.home;
   const [visibleSections, setVisibleSections] = useState([]);
   const [scrollIndicatorHidden, setScrollIndicatorHidden] = useState(false);
   const intro = useRef();
@@ -103,13 +103,13 @@ export const Home = () => {
         sectionRef={projectOne}
         visible={visibleSections.includes(projectOne.current)}
         index={1}
-        title="Designing the future of education"
-        description="Designing a platform to help educators build better online courseware"
-        buttonText="View project"
+        title={projects.smartSparrow.title}
+        description={projects.smartSparrow.description}
+        buttonText={t.home.viewProject}
         buttonLink="/projects/smart-sparrow"
         model={{
           type: 'laptop',
-          alt: 'Smart Sparrow lesson builder',
+          alt: projects.smartSparrow.alt,
           textures: [
             {
               srcSet: `${sprTexture} 1280w, ${sprTextureLarge} 2560w`,
@@ -124,13 +124,13 @@ export const Home = () => {
         sectionRef={projectTwo}
         visible={visibleSections.includes(projectTwo.current)}
         index={2}
-        title="Video game progress tracking"
-        description="Design and development for a video game tracking app built in React Native"
-        buttonText="View website"
+        title={projects.gamestack.title}
+        description={projects.gamestack.description}
+        buttonText={t.home.viewWebsite}
         buttonLink="https://gamestack.hamishw.com"
         model={{
           type: 'phone',
-          alt: 'App login screen',
+          alt: projects.gamestack.alt,
           textures: [
             {
               srcSet: `${gamestackTexture} 375w, ${gamestackTextureLarge} 750w`,
@@ -148,13 +148,13 @@ export const Home = () => {
         sectionRef={projectThree}
         visible={visibleSections.includes(projectThree.current)}
         index={3}
-        title="Biomedical image collaboration"
-        description="Increasing the amount of collaboration in Slice, an app for biomedical imaging"
-        buttonText="View project"
+        title={projects.slice.title}
+        description={projects.slice.description}
+        buttonText={t.home.viewProject}
         buttonLink="/projects/slice"
         model={{
           type: 'laptop',
-          alt: 'Annotating a biomedical image in the Slice app',
+          alt: projects.slice.alt,
           textures: [
             {
               srcSet: `${sliceTexture} 800w, ${sliceTextureLarge} 1920w`,

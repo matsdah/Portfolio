@@ -7,6 +7,8 @@ import { useScrollToHash, useWindowSize } from '~/hooks';
 import { Link as RouterLink, useLocation } from '@remix-run/react';
 import { useEffect, useRef, useState } from 'react';
 import { cssProps, media, msToNum, numToMs } from '~/utils/style';
+import { stripLang, useI18n } from '~/i18n';
+import { LangToggle } from './lang-toggle';
 import { NavToggle } from './nav-toggle';
 import { ThemeToggle } from './theme-toggle';
 import { navLinks, socialLinks } from './nav-data';
@@ -18,7 +20,9 @@ export const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [target, setTarget] = useState();
   const { theme } = useTheme();
+  const { t, localize } = useI18n();
   const location = useLocation();
+  const isHome = stripLang(location.pathname) === '/';
   const windowSize = useWindowSize();
   const headerRef = useRef();
   const isMobile = windowSize.width <= media.mobile || windowSize.height <= 696;
@@ -31,10 +35,10 @@ export const Navbar = () => {
 
   // Handle smooth scroll nav items
   useEffect(() => {
-    if (!target || location.pathname !== '/') return;
+    if (!target || !isHome) return;
     setCurrent(`${location.pathname}${target}`);
     scrollToHash(target, () => setTarget(null));
-  }, [location.pathname, scrollToHash, target]);
+  }, [isHome, location.pathname, scrollToHash, target]);
 
   // Handle swapping the theme when intersecting with inverse themed elements
   useEffect(() => {
@@ -128,7 +132,7 @@ export const Navbar = () => {
     const hash = event.currentTarget.href.split('#')[1];
     setTarget(null);
 
-    if (hash && location.pathname === '/') {
+    if (hash && isHome) {
       setTarget(`#${hash}`);
       event.preventDefault();
     }
@@ -144,10 +148,10 @@ export const Navbar = () => {
       <RouterLink
         unstable_viewTransition
         prefetch="intent"
-        to={location.pathname === '/' ? '/#intro' : '/'}
+        to={localize(isHome ? '/#intro' : '/')}
         data-navbar-item
         className={styles.logo}
-        aria-label={`${config.name}, ${config.role}`}
+        aria-label={`${config.name}, ${t.role}`}
         onClick={handleMobileNavClick}
       >
         <Monogram highlight />
@@ -155,18 +159,18 @@ export const Navbar = () => {
       <NavToggle onClick={() => setMenuOpen(!menuOpen)} menuOpen={menuOpen} />
       <nav className={styles.nav}>
         <div className={styles.navList}>
-          {navLinks.map(({ label, pathname }) => (
+          {navLinks.map(({ key, pathname }) => (
             <RouterLink
               unstable_viewTransition
               prefetch="intent"
-              to={pathname}
-              key={label}
+              to={localize(pathname)}
+              key={key}
               data-navbar-item
               className={styles.navLink}
-              aria-current={getCurrent(pathname)}
+              aria-current={getCurrent(localize(pathname))}
               onClick={handleNavItemClick}
             >
-              {label}
+              {t.nav[key]}
             </RouterLink>
           ))}
         </div>
@@ -175,15 +179,15 @@ export const Navbar = () => {
       <Transition unmount in={menuOpen} timeout={msToNum(tokens.base.durationL)}>
         {({ visible, nodeRef }) => (
           <nav className={styles.mobileNav} data-visible={visible} ref={nodeRef}>
-            {navLinks.map(({ label, pathname }, index) => (
+            {navLinks.map(({ key, pathname }, index) => (
               <RouterLink
                 unstable_viewTransition
                 prefetch="intent"
-                to={pathname}
-                key={label}
+                to={localize(pathname)}
+                key={key}
                 className={styles.mobileNavLink}
                 data-visible={visible}
-                aria-current={getCurrent(pathname)}
+                aria-current={getCurrent(localize(pathname))}
                 onClick={handleMobileNavClick}
                 style={cssProps({
                   transitionDelay: numToMs(
@@ -191,14 +195,16 @@ export const Navbar = () => {
                   ),
                 })}
               >
-                {label}
+                {t.nav[key]}
               </RouterLink>
             ))}
             <NavbarIcons />
+            <LangToggle isMobile onClick={() => setMenuOpen(false)} />
             <ThemeToggle isMobile />
           </nav>
         )}
       </Transition>
+      {!isMobile && <LangToggle data-navbar-item />}
       {!isMobile && <ThemeToggle data-navbar-item />}
     </header>
   );

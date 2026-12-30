@@ -4,6 +4,14 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://hamishw.com/es</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hamishw.com/es/contact</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://hamishw.com/contact/</loc>
     <changefreq>monthly</changefreq>
   </url>

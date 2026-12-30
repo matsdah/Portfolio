@@ -1,0 +1,44 @@
+@layer layout {
+  .toggle {
+    --offset: 6px;
+    --inset: calc(var(--spaceOuter) - var(--offset));
+
+    position: fixed;
+    z-index: var(--zIndex4);
+    top: var(--inset);
+    right: calc(var(--inset) + (56 / 16) * 1rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space2XL);
+    height: calc((56 / 16) * 1rem);
+    color: var(--textBody);
+    font-size: var(--fontSizeBodyS);
+    font-weight: var(--fontWeightMedium);
+    line-height: 1;
+    text-decoration: none;
+    transition: color var(--durationM) var(--bezierFastoutSlowin);
+
+    &:hover,
+    &:active {
+      color: var(--accent);
+    }
+
+    @media (--mediaMobile), (--mediaMobileLS) {
+      &:not([data-mobile='true']) {
+        display: none;
+      }
+    }
+
+    /* Sits above the theme toggle in the mobile menu */
+    &[data-mobile='true'] {
+      --offset: var(--spaceXS);
+      --inset: calc(var(--spaceXL) - var(--offset));
+
+      top: unset;
+      right: var(--inset);
+      bottom: calc(var(--inset) + (56 / 16) * 1rem);
+      width: calc((56 / 16) * 1rem);
+    }
+  }
+}

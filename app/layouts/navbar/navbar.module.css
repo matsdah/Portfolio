@@ -31,6 +31,8 @@
     z-index: var(--zIndex2);
 
     @media (--mediaMobile) {
+      align-self: flex-start;
+      margin-left: calc(var(--spaceS) * -1);
       padding-bottom: var(--spaceS);
     }
   }
@@ -132,6 +134,11 @@
     height: var(--space2XL);
     color: var(--textLight);
     transition: color var(--durationM) var(--bezierFastoutSlowin);
+
+    /* Make room for the nav links on short desktop screens */
+    @media (min-height: 697px) and (max-height: 820px) {
+      height: 36px;
+    }
 
     &:hover,
     &:active {

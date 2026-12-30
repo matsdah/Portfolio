@@ -6,6 +6,7 @@ import {
   ScrollRestoration,
   useFetcher,
   useLoaderData,
+  useLocation,
   useNavigation,
   useRouteError,
 } from '@remix-run/react';
@@ -19,6 +20,7 @@ import { VisuallyHidden } from '~/components/visually-hidden';
 import { Navbar } from '~/layouts/navbar';
 import { Progress } from '~/components/progress';
 import config from '~/config.json';
+import { hasTranslation, localizePath, stripLang, useI18n } from '~/i18n';
 import styles from './root.module.css';
 import './reset.module.css';
 import './global.module.css';
@@ -81,6 +83,8 @@ export default function App() {
   let { canonicalUrl, theme } = useLoaderData();
   const fetcher = useFetcher();
   const { state } = useNavigation();
+  const { pathname } = useLocation();
+  const { lang, t } = useI18n();
 
   if (fetcher.formData?.has('theme')) {
     theme = fetcher.formData.get('theme');
@@ -101,7 +105,7 @@ export default function App() {
   }, []);
 
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -115,12 +119,21 @@ export default function App() {
         <Meta />
         <Links />
         <link rel="canonical" href={canonicalUrl} />
+        {hasTranslation(pathname) &&
+          ['en', 'es'].map(hrefLang => (
+            <link
+              key={hrefLang}
+              rel="alternate"
+              hrefLang={hrefLang}
+              href={`${config.url}${localizePath(stripLang(pathname), hrefLang)}`}
+            />
+          ))}
       </head>
       <body data-theme={theme}>
         <ThemeProvider theme={theme} toggleTheme={toggleTheme}>
           <Progress />
           <VisuallyHidden showOnFocus as="a" className={styles.skip} href="#main-content">
-            Skip to main content
+            {t.skipToContent}
           </VisuallyHidden>
           <Navbar />
           <main
@@ -141,9 +154,10 @@ export default function App() {
 
 export function ErrorBoundary() {
   const error = useRouteError();
+  const { lang } = useI18n();
 
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

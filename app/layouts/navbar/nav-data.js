@@ -1,38 +1,45 @@
 import config from '~/config.json';
 
+// Labels are looked up by key in `nav` in ~/i18n/translations
 export const navLinks = [
   {
-    label: 'Projects',
+    key: 'projects',
     pathname: '/#project-1',
   },
   {
-    label: 'Details',
+    key: 'details',
     pathname: '/#details',
   },
   {
-    label: 'Articles',
+    key: 'articles',
     pathname: '/articles',
   },
   {
-    label: 'Contact',
+    key: 'contact',
     pathname: '/contact',
   },
 ];
 
+// Links without a URL are hidden until one is added in config.json
 export const socialLinks = [
   {
-    label: 'Bluesky',
-    url: `https://bsky.app/profile/${config.bluesky}`,
-    icon: 'bluesky',
-  },
-  {
-    label: 'Figma',
-    url: `https://www.figma.com/${config.figma}`,
-    icon: 'figma',
-  },
-  {
-    label: 'Github',
+    label: 'GitHub',
     url: `https://github.com/${config.github}`,
     icon: 'github',
   },
-];
+  {
+    label: 'LinkedIn',
+    url: config.linkedin,
+    icon: 'linkedin',
+  },
+  {
+    label: 'Spotify',
+    url: config.spotify,
+    icon: 'spotify',
+  },
+  {
+    label: 'Instagram',
+    url: config.instagram,
+    icon: 'instagram',
+  },
+].filter(({ url }) => url);

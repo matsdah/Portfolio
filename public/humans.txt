@@ -1,25 +1,21 @@
-__  __  __
-\ \ \ \ \/
- \ \/\ \
-  \/  \/
+  /\  /\  /\
+  \ \/\ \/\ \
+/\ \_\ \_\-\_\
 
 The humans.txt file explains the team, technology,
 and graphic assets behind this site humanstxt.org.
 
 _______________________________________________________________________________
 
-DESIGNER | デザイナー
+DEVELOPER | デベロッパー
 
-Hamish Williams
-Hand crafted design & web development
+Mateo Andrioli
+Software developer, engineering student and designer
 
-Design tools:
-Figma
-Photoshop
-Blender
+github.com/matsdah
 
-twitter.com/hamishmw
-github.com/hamishmw
+Site design based on the open source portfolio by Hamish Williams
+github.com/HamishMW/portfolio
 
 _______________________________________________________________________________
 
