@@ -17,6 +17,8 @@ export const Project = ({ id, title, description, facts, alt, link, image }) => 
   return (
     <Window id={id} title={title} className={styles.window} bodyClassName={styles.body}>
       <DitherImage
+        smooth
+        toggle={image.color !== false}
         className={styles.image}
         srcSet={image.srcSet}
         src={image.src}

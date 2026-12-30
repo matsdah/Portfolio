@@ -5,9 +5,9 @@ import { dither } from './dither';
 import styles from './dither-image.module.css';
 
 /**
- * Image shown in black and white dots, with a checkbox to see the original in color.
- * `pixel` is the size of the dots in css pixels, and `photo` uses tones suited to photos
- * instead of screenshots.
+ * Image shown in black and white dots of `pixel` css pixels, with a checkbox to see the
+ * original in color. `smooth` only removes the color, for images that need their detail,
+ * like screenshots. Turn `toggle` off for images that have no color to show.
  */
 export const DitherImage = ({
   className,
@@ -15,7 +15,8 @@ export const DitherImage = ({
   width,
   height,
   pixel = 1,
-  photo = false,
+  smooth = false,
+  toggle = true,
   ...rest
 }) => {
   const [color, setColor] = useState(false);
@@ -24,6 +25,8 @@ export const DitherImage = ({
   const { t } = useI18n();
 
   useEffect(() => {
+    if (smooth) return;
+
     const image = imageRef.current;
     const canvas = canvasRef.current;
     let frame;
@@ -47,7 +50,7 @@ export const DitherImage = ({
       context.imageSmoothingQuality = 'high';
       context.drawImage(image, 0, 0, columns, rows);
       const pixels = context.getImageData(0, 0, columns, rows);
-      dither(pixels, { photo });
+      dither(pixels);
       context.putImageData(pixels, 0, 0);
       canvas.dataset.drawn = 'true';
     };
@@ -66,13 +69,14 @@ export const DitherImage = ({
       observer.disconnect();
       image.removeEventListener('load', schedule);
     };
-  }, [pixel, photo]);
+  }, [pixel, smooth]);
 
   return (
     <div className={classes(styles.container, className)}>
       <div
         className={styles.frame}
         data-color={color}
+        data-smooth={smooth}
         style={cssProps({ ratio: `${width} / ${height}` })}
       >
         <img
@@ -86,17 +90,19 @@ export const DitherImage = ({
           decoding="async"
           {...rest}
         />
-        <canvas aria-hidden className={styles.canvas} ref={canvasRef} />
+        {!smooth && <canvas aria-hidden className={styles.canvas} ref={canvasRef} />}
       </div>
-      <label className={styles.label}>
-        <input
-          type="checkbox"
-          className={styles.checkbox}
-          checked={color}
-          onChange={event => setColor(event.target.checked)}
-        />
-        {t.showColor}
-      </label>
+      {toggle && (
+        <label className={styles.label}>
+          <input
+            type="checkbox"
+            className={styles.checkbox}
+            checked={color}
+            onChange={event => setColor(event.target.checked)}
+          />
+          {t.showColor}
+        </label>
+      )}
     </div>
   );
 };

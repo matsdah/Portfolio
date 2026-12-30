@@ -10,7 +10,8 @@ import sleepLab from '~/assets/sleep-lab.jpg';
  * hidden while this is empty.
  *
  * Text is looked up by `key` in `home.projects` in ~/i18n/translations, as
- * `{ title, description, facts, alt }` for each language. Images are 16:10 screenshots.
+ * `{ title, description, facts, alt }` for each language. Images are 16:10 screenshots,
+ * with `color: false` if they are already black and white, which hides the color checkbox.
  */
 export const projects = [
   {
@@ -21,7 +22,7 @@ export const projects = [
   {
     key: 'massOs',
     link: 'https://github.com/matsdah/MASS-OS',
-    image: { src: massOs, srcSet: `${massOs} 1280w` },
+    image: { src: massOs, srcSet: `${massOs} 1280w`, color: false },
   },
   {
     key: 'chompChamps',

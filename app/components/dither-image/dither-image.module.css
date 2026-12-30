@@ -20,8 +20,14 @@
     object-fit: cover;
     opacity: 0;
 
+    [data-smooth='true'] > & {
+      opacity: 1;
+      filter: grayscale(1);
+    }
+
     [data-color='true'] > & {
       opacity: 1;
+      filter: none;
     }
   }
 

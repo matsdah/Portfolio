@@ -37,6 +37,13 @@
   }
 }
 
+/* Without the color checkbox, the image needs its own space above the text */
+.image:not(:has(input)) {
+  @media (--mediaTablet) {
+    margin-bottom: var(--spaceM);
+  }
+}
+
 .details {
   display: flex;
   flex-direction: column;

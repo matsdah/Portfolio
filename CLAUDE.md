@@ -36,7 +36,7 @@ Remix flat file routes in `app/routes`, except `/`, which is registered manually
 The site is a one-bit desktop, after early Macintosh software: pure black and white, 2px lines, and greys made only from dot patterns (the `--dither` and `--desktop` tokens). Content sits in `components/window` windows, and the dark theme swaps the two colors. Don't add greys, blurs, gradients or rounded cards. Artwork is original; don't copy Apple's icons or logo.
 
 - The homepage opens with a working paint program: `routes/home/paint.jsx` handles input and `paint-engine.js` does the drawing on a one-bit picture. Its opening scenes are `assets/scene.png` and `scene-small.png`, lined up with the bottom right corner.
-- `components/dither-image` turns photos and screenshots into black and white dots in the browser, with a checkbox to show the original.
+- `components/dither-image` turns photos into black and white dots in the browser, with a checkbox to show the original. Project screenshots use its `smooth` mode, which only removes the color so they stay readable; they are the one exception to the no greys rule. Set `color: false` on a project's image to hide the checkbox.
 - Icons drawn as text live in `components/pixel-icon/bitmaps.js` (`<PixelIcon icon="bomb" />`).
 - Canvas pixels are sized with `pixelSize()` from `~/utils/style`, so they cover whole device pixels on scaled displays.
 
