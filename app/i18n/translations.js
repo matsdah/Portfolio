@@ -36,6 +36,9 @@ const en = {
     email: 'Your email',
     message: 'Message',
     submit: 'Send message',
+    linkText:
+      'LinkedIn is the best place to reach me, whether it’s about a project or just to say hi.',
+    linkButton: 'Message me on LinkedIn',
     sending: 'Sending...',
     successTitle: 'Message Sent',
     successMessage: 'I’ll get back to you within a couple days, sit tight',
@@ -96,6 +99,9 @@ const es = {
     email: 'Tu email',
     message: 'Mensaje',
     submit: 'Enviar mensaje',
+    linkText:
+      'LinkedIn es el mejor medio para contactarme, sea por un proyecto o simplemente para saludar.',
+    linkButton: 'Contactarme por LinkedIn',
     sending: 'Enviando...',
     successTitle: 'Mensaje enviado',
     successMessage: 'Voy a responder en un par de días',

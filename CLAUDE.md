@@ -21,7 +21,7 @@ There is no test suite and no lint/format script. ESLint is configured, so run `
 
 Node must be `>=19.9.0` (`package.json` engines). `.node-version` pins `22.12.0`. Node 19 meets that range, but the locked Vite version rejects it. `.npmrc` sets `legacy-peer-deps=true`.
 
-Env vars go in `.dev.vars` (copy `.dev.vars.example`) and are read in loaders/actions through `context.cloudflare.env`, not `process.env`. In production they are set in the Cloudflare dashboard. The contact form needs the AWS SES credentials; the theme cookie uses `SESSION_SECRET`.
+Env vars go in `.dev.vars` (copy `.dev.vars.example`) and are read in loaders/actions through `context.cloudflare.env`, not `process.env`. In production they are set in the Cloudflare dashboard. The contact form needs the AWS SES credentials and is hidden behind `contactForm` in `app/config.json`; while that is `false` the contact page shows a LinkedIn button instead; the theme cookie uses `SESSION_SECRET`.
 
 ## Architecture
 

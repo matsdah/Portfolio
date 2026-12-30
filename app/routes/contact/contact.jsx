@@ -14,6 +14,7 @@ import { useRef } from 'react';
 import { cssProps, msToNum, numToMs } from '~/utils/style';
 import { getTranslations, useI18n } from '~/i18n';
 import { baseMeta } from '~/utils/meta';
+import config from '~/config.json';
 import { Form, useActionData, useNavigation } from '@remix-run/react';
 import { json } from '@remix-run/cloudflare';
 import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses';
@@ -92,7 +93,59 @@ export async function action({ context, request }) {
   return json({ success: true });
 }
 
-export const Contact = () => {
+// The form needs the AWS SES credentials, so it's only shown when enabled in the config
+export const Contact = () => (config.contactForm ? <ContactForm /> : <ContactLink />);
+
+const ContactLink = () => {
+  const { t } = useI18n();
+  const initDelay = tokens.base.durationS;
+
+  return (
+    <Section className={styles.contact}>
+      <Transition in timeout={1600}>
+        {({ status, nodeRef }) => (
+          <div className={styles.form} ref={nodeRef}>
+            <Heading
+              className={styles.title}
+              data-status={status}
+              level={3}
+              as="h1"
+              style={getDelay(tokens.base.durationXS, initDelay, 0.3)}
+            >
+              <DecoderText text={t.contact.title} start={status !== 'exited'} delay={300} />
+            </Heading>
+            <Divider
+              className={styles.divider}
+              data-status={status}
+              style={getDelay(tokens.base.durationXS, initDelay, 0.4)}
+            />
+            <Text
+              size="l"
+              as="p"
+              className={styles.linkText}
+              data-status={status}
+              style={getDelay(tokens.base.durationXS, initDelay)}
+            >
+              {t.contact.linkText}
+            </Text>
+            <Button
+              className={styles.button}
+              data-status={status}
+              style={getDelay(tokens.base.durationM, initDelay)}
+              href={config.linkedin}
+              icon="linkedin"
+            >
+              {t.contact.linkButton}
+            </Button>
+          </div>
+        )}
+      </Transition>
+      <Footer className={styles.footer} />
+    </Section>
+  );
+};
+
+const ContactForm = () => {
   const { t, localize } = useI18n();
   const errorRef = useRef();
   const email = useFormInput('');
