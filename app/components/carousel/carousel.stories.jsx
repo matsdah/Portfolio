@@ -9,14 +9,14 @@ export const Images = () => (
   <StoryContainer>
     <Carousel
       style={{ maxWidth: 800, width: '100%' }}
-      placeholder="/static/modern-styling-in-react-banner-placeholder.jpg"
+      placeholder="/icon-512.png"
       images={[
         {
-          src: '/static/modern-styling-in-react-banner.jpg',
+          src: '/site-preview.png',
           alt: 'Neon pink and blue lights',
         },
         {
-          src: '/static/hello-world-banner.jpg',
+          src: '/social-image.png',
           alt: 'Geometric blue shapes',
         },
       ]}

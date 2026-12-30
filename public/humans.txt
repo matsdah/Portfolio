@@ -7,7 +7,7 @@ and graphic assets behind this site humanstxt.org.
 
 _______________________________________________________________________________
 
-DEVELOPER | デベロッパー
+DEVELOPER
 
 Mateo Andrioli
 Software developer, engineering student and designer
@@ -19,7 +19,7 @@ github.com/HamishMW/portfolio
 
 _______________________________________________________________________________
 
-TECHNOLOGY | テクノロジー
+TECHNOLOGY
 
 React
 Remix
@@ -28,8 +28,6 @@ Framer Motion
 
 _______________________________________________________________________________
 
-FONTS | フォント
+FONTS
 
 Gotham
-IPA Gothic Regular
-Hiragino Kaku Gothic W8

@@ -1,15 +1,3 @@
-import gamestackTexture2Large from '~/assets/gamestack-list-large.jpg';
-import gamestackTexture2Placeholder from '~/assets/gamestack-list-placeholder.jpg';
-import gamestackTexture2 from '~/assets/gamestack-list.jpg';
-import gamestackTextureLarge from '~/assets/gamestack-login-large.jpg';
-import gamestackTexturePlaceholder from '~/assets/gamestack-login-placeholder.jpg';
-import gamestackTexture from '~/assets/gamestack-login.jpg';
-import sliceTextureLarge from '~/assets/slice-app-large.jpg';
-import sliceTexturePlaceholder from '~/assets/slice-app-placeholder.jpg';
-import sliceTexture from '~/assets/slice-app.jpg';
-import sprTextureLarge from '~/assets/spr-lesson-builder-dark-large.jpg';
-import sprTexturePlaceholder from '~/assets/spr-lesson-builder-dark-placeholder.jpg';
-import sprTexture from '~/assets/spr-lesson-builder-dark.jpg';
 import { Footer } from '~/components/footer';
 import { baseMeta } from '~/utils/meta';
 import { Intro } from './intro';
@@ -17,10 +5,13 @@ import { Profile } from './profile';
 import { ProjectSummary } from './project-summary';
 import { useEffect, useRef, useState } from 'react';
 import { getTranslations, useI18n } from '~/i18n';
+import { projects } from '~/projects';
 import styles from './home.module.css';
 
-// Prefetch draco decoader wasm
+// Prefetch draco decoder wasm for the project models
 export const links = () => {
+  if (!projects.length) return [];
+
   return [
     {
       rel: 'prefetch',
@@ -46,17 +37,14 @@ export const meta = ({ location }) => {
 
 export const Home = () => {
   const { t } = useI18n();
-  const { projects } = t.home;
   const [visibleSections, setVisibleSections] = useState([]);
   const [scrollIndicatorHidden, setScrollIndicatorHidden] = useState(false);
   const intro = useRef();
-  const projectOne = useRef();
-  const projectTwo = useRef();
-  const projectThree = useRef();
   const details = useRef();
+  const projectSections = useRef([]);
 
   useEffect(() => {
-    const sections = [intro, projectOne, projectTwo, projectThree, details];
+    const sections = [intro.current, ...projectSections.current, details.current];
 
     const sectionObserver = new IntersectionObserver(
       (entries, observer) => {
@@ -80,7 +68,7 @@ export const Home = () => {
     );
 
     sections.forEach(section => {
-      sectionObserver.observe(section.current);
+      sectionObserver.observe(section);
     });
 
     indicatorObserver.observe(intro.current);
@@ -98,71 +86,27 @@ export const Home = () => {
         sectionRef={intro}
         scrollIndicatorHidden={scrollIndicatorHidden}
       />
-      <ProjectSummary
-        id="project-1"
-        sectionRef={projectOne}
-        visible={visibleSections.includes(projectOne.current)}
-        index={1}
-        title={projects.smartSparrow.title}
-        description={projects.smartSparrow.description}
-        buttonText={t.home.viewProject}
-        buttonLink="/projects/smart-sparrow"
-        model={{
-          type: 'laptop',
-          alt: projects.smartSparrow.alt,
-          textures: [
-            {
-              srcSet: `${sprTexture} 1280w, ${sprTextureLarge} 2560w`,
-              placeholder: sprTexturePlaceholder,
-            },
-          ],
-        }}
-      />
-      <ProjectSummary
-        id="project-2"
-        alternate
-        sectionRef={projectTwo}
-        visible={visibleSections.includes(projectTwo.current)}
-        index={2}
-        title={projects.gamestack.title}
-        description={projects.gamestack.description}
-        buttonText={t.home.viewWebsite}
-        buttonLink="https://gamestack.hamishw.com"
-        model={{
-          type: 'phone',
-          alt: projects.gamestack.alt,
-          textures: [
-            {
-              srcSet: `${gamestackTexture} 375w, ${gamestackTextureLarge} 750w`,
-              placeholder: gamestackTexturePlaceholder,
-            },
-            {
-              srcSet: `${gamestackTexture2} 375w, ${gamestackTexture2Large} 750w`,
-              placeholder: gamestackTexture2Placeholder,
-            },
-          ],
-        }}
-      />
-      <ProjectSummary
-        id="project-3"
-        sectionRef={projectThree}
-        visible={visibleSections.includes(projectThree.current)}
-        index={3}
-        title={projects.slice.title}
-        description={projects.slice.description}
-        buttonText={t.home.viewProject}
-        buttonLink="/projects/slice"
-        model={{
-          type: 'laptop',
-          alt: projects.slice.alt,
-          textures: [
-            {
-              srcSet: `${sliceTexture} 800w, ${sliceTextureLarge} 1920w`,
-              placeholder: sliceTexturePlaceholder,
-            },
-          ],
-        }}
-      />
+      {projects.map(({ key, link, model }, index) => {
+        const { title, description, alt } = t.home.projects[key];
+
+        return (
+          <ProjectSummary
+            key={key}
+            id={`project-${index + 1}`}
+            alternate={index % 2 === 1}
+            sectionRef={element => {
+              projectSections.current[index] = element;
+            }}
+            visible={visibleSections.includes(projectSections.current[index])}
+            index={index + 1}
+            title={title}
+            description={description}
+            buttonText={link.includes('://') ? t.home.viewWebsite : t.home.viewProject}
+            buttonLink={link}
+            model={{ ...model, alt }}
+          />
+        );
+      })}
       <Profile
         sectionRef={details}
         visible={visibleSections.includes(details.current)}

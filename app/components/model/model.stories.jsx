@@ -1,12 +1,4 @@
-import phoneTexture2Large from '~/assets/gamestack-list-large.jpg';
-import phoneTexture2Placeholder from '~/assets/gamestack-list-placeholder.jpg';
-import phoneTexture2 from '~/assets/gamestack-list.jpg';
-import phoneTextureLarge from '~/assets/gamestack-login-large.jpg';
-import phoneTexturePlaceholder from '~/assets/gamestack-login-placeholder.jpg';
-import phoneTexture from '~/assets/gamestack-login.jpg';
-import laptopTexture from '~/assets/spr-lesson-builder-dark-large.jpg';
-import laptopTextureLarge from '~/assets/spr-lesson-builder-dark-large.jpg';
-import laptopTexturePlaceholder from '~/assets/spr-lesson-builder-dark-placeholder.jpg';
+import phoneTexture from '~/assets/story-phone.jpg';
 import { Model } from '~/components/model';
 import { StoryContainer } from '../../../.storybook/story-container';
 import { deviceModels } from './device-models';
@@ -15,6 +7,7 @@ export default {
   title: 'Model',
 };
 
+const laptopTexture = '/site-preview.png';
 const modelStyle = { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 };
 
 export const Phone = () => (
@@ -28,16 +21,16 @@ export const Phone = () => (
           ...deviceModels.phone,
           position: { x: -0.6, y: 0.8, z: 0.1 },
           texture: {
-            srcSet: `${phoneTexture} 375w, ${phoneTextureLarge} 750w`,
-            placeholder: phoneTexturePlaceholder,
+            srcSet: `${phoneTexture} 750w`,
+            placeholder: phoneTexture,
           },
         },
         {
           ...deviceModels.phone,
           position: { x: 0.6, y: -0.8, z: 0.4 },
           texture: {
-            srcSet: `${phoneTexture2} 375w, ${phoneTexture2Large} 750w`,
-            placeholder: phoneTexture2Placeholder,
+            srcSet: `${phoneTexture} 750w`,
+            placeholder: phoneTexture,
           },
         },
       ]}
@@ -56,8 +49,8 @@ export const Laptop = () => (
           ...deviceModels.laptop,
           position: { x: 0, y: 0, z: 0 },
           texture: {
-            srcSet: `${laptopTexture} 800w, ${laptopTextureLarge} 1920w`,
-            placeholder: laptopTexturePlaceholder,
+            srcSet: `${laptopTexture} 1440w`,
+            placeholder: laptopTexture,
           },
         },
       ]}

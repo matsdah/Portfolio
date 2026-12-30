@@ -148,10 +148,9 @@
   }
 }
 
-.svg {
+.dots {
   opacity: 0;
   transition: opacity 1200ms ease 1400ms;
-  fill: var(--textTitle);
 
   &[data-visible='true'] {
     opacity: var(--opacity);

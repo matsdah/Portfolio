@@ -31,20 +31,15 @@ Remix flat file routes in `app/routes`, except `/`, which is registered manually
 
 `functions/[[path]].js` is the Cloudflare Pages entry that serves the Remix server build.
 
-### Articles (MDX)
+### Projects
 
-An article is a single `app/routes/articles.<slug>.mdx` file with `title`, `abstract`, `date`, `banner` and optional `featured` frontmatter. Several pieces cooperate by naming convention:
-
-- `routes/articles/route.jsx` is the parent layout. Its loader takes the slug from the URL, dynamically imports the matching MDX file for frontmatter, and imports it again with `?raw` to compute reading time.
-- `routes/articles_._index` is the listing (the trailing `_` opts out of the article layout). `posts.server.js` globs the MDX files and resolves slugs through `virtual:remix/server-build`. The first post with `featured: true` is displayed separately.
-- Images live in `public/static`. Each article expects `<slug>-og.jpg`, plus a `-placeholder.jpg` version of its banner.
-- MDX elements are mapped to site components in `app/layouts/post/post-markdown.jsx`.
+The homepage projects section is driven by `app/projects.js`, currently empty. While it is empty the section, its navbar link and the Draco prefetch are all skipped. Each entry has a `key` matching its text in `home.projects` in `app/i18n/translations.js`. `layouts/project`, `carousel`, `segmented-control`, `table` and `list` have no users at the moment; they are kept as building blocks for project pages.
 
 ### Languages
 
 English is served at the root and Spanish under `/es`; the language comes only from the URL. Text for the navbar, home, contact and error pages is in `app/i18n/translations.js`. Read it with `useI18n()` in components, or `getTranslations(pathname)` in `meta` and actions, and wrap internal links in `localize()`.
 
-To translate another page, add its text to both languages, add a `routes/es.<page>.js` that re-exports the page module, and add its path to `translatedPaths` in `app/i18n/index.js` (this also drives the language toggle and `hreflang` tags). Articles, projects and the uses page are English only.
+To translate another page, add its text to both languages, add a `routes/es.<page>.js` that re-exports the page module, and add its path to `translatedPaths` in `app/i18n/index.js` (this also drives the language toggle and `hreflang` tags).
 
 ### Theming and CSS
 
@@ -60,7 +55,7 @@ To translate another page, add its text to both languages, add a `routes/es.<pag
 
 ### 3D
 
-- WebGL components (`displacement-sphere`, `model`, `carousel`, `earth`, `armor`) use Three.js imperatively through refs, not react-three-fiber. Pages load them with `lazy()` inside `Suspense`; the home page also gates them on `useHydrated` so they render only on the client.
+- WebGL components (`displacement-sphere`, `model`, `carousel`) use Three.js imperatively through refs, not react-three-fiber. Pages load them with `lazy()` inside `Suspense`; the home page also gates them on `useHydrated` so they render only on the client.
 - Load assets with the shared `modelLoader` / `textureLoader` in `app/utils/three.js`, and dispose with its `cleanScene` / `cleanRenderer` / `removeLights` helpers on unmount.
 - Device mockups on the home page are configured in `components/model/device-models.js`, with screen textures passed as `srcSet` strings.
 
@@ -69,5 +64,5 @@ To translate another page, add its text to both languages, add a `routes/es.<pag
 - Import from `~/`, which maps to `app/`.
 - Components live in `components/<name>/` with `<name>.jsx`, `<name>.module.css`, an `index.js` re-export and usually a `<name>.stories.jsx`.
 - Icons are symbols in the `components/icon/icons.svg` sprite, used as `<Icon icon="name" />`. `manifest.json` in the same folder only feeds the storybook, so update both when adding one.
-- Site identity (name, URL, social links) comes from `app/config.json`, and roles from `app/i18n/translations.js`; social links with an empty URL are hidden. The name is also hardcoded in the profile text in `translations.js`, `public/` (`manifest.json`, `humans.txt`), `package.json` and `.storybook/`. The logo path is duplicated in `components/monogram/monogram.jsx`, `public/favicon.svg` and `public/icon.svg`, and rasterised in the `public/` icons and `app/assets/profile*.jpg`.
-- The projects, articles, uses page and `hamishw.com` URLs (`config.json`, `sitemap.xml`, `package.json`, `.storybook/`) still belong to the original author.
+- Site identity (name, URL, social links) comes from `app/config.json`, and roles from `app/i18n/translations.js`; social links with an empty URL are hidden. The name is also hardcoded in the profile text in `translations.js`, `public/` (`manifest.json`, `humans.txt`), `package.json` and `.storybook/`. The logo path is duplicated in `components/monogram/monogram.jsx`, `public/favicon.svg` and `public/icon.svg`, and rasterised in the `public/` icons.
+- The `hamishw.com` URLs (`config.json`, `sitemap.xml`, `package.json`, `.storybook/`) still belong to the original author.

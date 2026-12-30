@@ -1,18 +1,12 @@
 import config from '~/config.json';
+import { projects } from '~/projects';
 
 // Labels are looked up by key in `nav` in ~/i18n/translations
 export const navLinks = [
-  {
-    key: 'projects',
-    pathname: '/#project-1',
-  },
+  ...(projects.length ? [{ key: 'projects', pathname: '/#project-1' }] : []),
   {
     key: 'details',
     pathname: '/#details',
-  },
-  {
-    key: 'articles',
-    pathname: '/articles',
   },
   {
     key: 'contact',

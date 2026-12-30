@@ -4,16 +4,15 @@ import profileImg from '~/assets/profile.jpg';
 import { Button } from '~/components/button';
 import { DecoderText } from '~/components/decoder-text';
 import { Divider } from '~/components/divider';
+import { DotGradient } from '~/components/dot-gradient';
 import { Heading } from '~/components/heading';
 import { Image } from '~/components/image';
-import { Link } from '~/components/link';
 import { Section } from '~/components/section';
 import { Text } from '~/components/text';
 import { Transition } from '~/components/transition';
 import { Fragment, useState } from 'react';
 import { useI18n } from '~/i18n';
 import { media } from '~/utils/style';
-import katakana from './katakana.svg';
 import styles from './profile.module.css';
 
 const ProfileText = ({ visible, titleId }) => {
@@ -27,7 +26,6 @@ const ProfileText = ({ visible, titleId }) => {
       </Heading>
       <Text className={styles.description} data-visible={visible} size="l" as="p">
         {profile.intro}
-        <Link href="/uses">{profile.usesLink}</Link>.
       </Text>
       <Text className={styles.description} data-visible={visible} size="l" as="p">
         {profile.outro}
@@ -91,9 +89,7 @@ export const Profile = ({ id, visible, sectionRef }) => {
                   sizes={`(max-width: ${media.mobile}px) 100vw, 480px`}
                   alt={profile.imageAlt}
                 />
-                <svg className={styles.svg} data-visible={visible} viewBox="0 0 136 766">
-                  <use href={`${katakana}#katakana-profile`} />
-                </svg>
+                <DotGradient className={styles.dots} data-visible={visible} />
               </div>
             </div>
           </div>

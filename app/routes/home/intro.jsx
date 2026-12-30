@@ -11,6 +11,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { cssProps } from '~/utils/style';
 import config from '~/config.json';
 import { useI18n } from '~/i18n';
+import { projects } from '~/projects';
 import { useHydrated } from '~/hooks/useHydrated';
 import styles from './intro.module.css';
 
@@ -27,6 +28,7 @@ export function Intro({ id, sectionRef, scrollIndicatorHidden, ...rest }) {
   const introLabel = new Intl.ListFormat(lang).format(disciplines);
   const currentDiscipline = disciplines.find((item, index) => index === disciplineIndex);
   const titleId = `${id}-title`;
+  const nextSection = localize(projects.length ? '/#project-1' : '/#details');
   const scrollToHash = useScrollToHash();
   const isHydrated = useHydrated();
 
@@ -112,22 +114,22 @@ export function Intro({ id, sectionRef, scrollIndicatorHidden, ...rest }) {
               </Heading>
             </header>
             <RouterLink
-              to={localize('/#project-1')}
+              to={nextSection}
               className={styles.scrollIndicator}
               data-status={status}
               data-hidden={scrollIndicatorHidden}
               onClick={handleScrollClick}
             >
-              <VisuallyHidden>{t.home.scrollToProjects}</VisuallyHidden>
+              <VisuallyHidden>{t.home.scrollDown}</VisuallyHidden>
             </RouterLink>
             <RouterLink
-              to={localize('/#project-1')}
+              to={nextSection}
               className={styles.mobileScrollIndicator}
               data-status={status}
               data-hidden={scrollIndicatorHidden}
               onClick={handleScrollClick}
             >
-              <VisuallyHidden>{t.home.scrollToProjects}</VisuallyHidden>
+              <VisuallyHidden>{t.home.scrollDown}</VisuallyHidden>
               <svg
                 aria-hidden
                 stroke="currentColor"

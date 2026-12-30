@@ -7,7 +7,6 @@ const en = {
   nav: {
     projects: 'Projects',
     details: 'Details',
-    articles: 'Articles',
     contact: 'Contact',
     menu: 'Menu',
     toggleTheme: 'Toggle theme',
@@ -15,38 +14,18 @@ const en = {
   home: {
     metaTitle: 'Software Developer + Designer',
     metaDescription: `Portfolio of ${config.name} — a software developer, engineering student and designer.`,
-    scrollToProjects: 'Scroll to projects',
+    scrollDown: 'Scroll down',
     viewProject: 'View project',
     viewWebsite: 'View website',
-    projects: {
-      smartSparrow: {
-        title: 'Designing the future of education',
-        description: 'Designing a platform to help educators build better online courseware',
-        alt: 'Smart Sparrow lesson builder',
-      },
-      gamestack: {
-        title: 'Video game progress tracking',
-        description:
-          'Design and development for a video game tracking app built in React Native',
-        alt: 'App login screen',
-      },
-      slice: {
-        title: 'Biomedical image collaboration',
-        description:
-          'Increasing the amount of collaboration in Slice, an app for biomedical imaging',
-        alt: 'Annotating a biomedical image in the Slice app',
-      },
-    },
+    projects: {},
     profile: {
       title: 'Hi there',
       tag: 'About me',
-      intro:
-        'I’m Mateo, a software developer, engineering student and designer. If you’re interested in the tools and software I use check out my ',
-      usesLink: 'uses page',
+      intro: 'I’m Mateo, a software developer, engineering student and designer.',
       outro:
         'I’m always down for hearing about new projects, so feel free to drop me a line.',
       button: 'Send me a message',
-      imageAlt: `${config.name}’s MA monogram`,
+      imageAlt: `Portrait of ${config.name}`,
     },
   },
   contact: {
@@ -87,7 +66,6 @@ const es = {
   nav: {
     projects: 'Proyectos',
     details: 'Sobre mí',
-    articles: 'Artículos',
     contact: 'Contacto',
     menu: 'Menú',
     toggleTheme: 'Cambiar tema',
@@ -95,39 +73,19 @@ const es = {
   home: {
     metaTitle: 'Desarrollo de Software + Diseño',
     metaDescription: `Portfolio de ${config.name}: desarrollo de software, ingeniería y diseño.`,
-    scrollToProjects: 'Ir a los proyectos',
+    scrollDown: 'Ver más',
     viewProject: 'Ver proyecto',
     viewWebsite: 'Ver sitio web',
-    projects: {
-      smartSparrow: {
-        title: 'Diseñando el futuro de la educación',
-        description:
-          'Diseño de una plataforma para ayudar a docentes a crear mejores cursos en línea',
-        alt: 'Editor de lecciones de Smart Sparrow',
-      },
-      gamestack: {
-        title: 'Seguimiento de progreso en videojuegos',
-        description:
-          'Diseño y desarrollo de una app de seguimiento de videojuegos hecha con React Native',
-        alt: 'Pantalla de inicio de sesión de la app',
-      },
-      slice: {
-        title: 'Colaboración en imágenes biomédicas',
-        description:
-          'Más y mejor colaboración en Slice, una app para trabajar con imágenes biomédicas',
-        alt: 'Anotación de una imagen biomédica en la app Slice',
-      },
-    },
+    projects: {},
     profile: {
       title: 'Hola',
       tag: 'Sobre mí',
       intro:
-        'Soy Mateo. Me dedico al desarrollo de software y al diseño, y estudio ingeniería. Si te interesan las herramientas y el software que uso, están en mi ',
-      usesLink: 'página de herramientas (en inglés)',
+        'Soy Mateo. Me dedico al desarrollo de software y al diseño, y estudio ingeniería.',
       outro:
         'Siempre me interesa conocer nuevos proyectos, así que cualquier mensaje es bienvenido.',
       button: 'Enviar un mensaje',
-      imageAlt: `Monograma MA de ${config.name}`,
+      imageAlt: `Retrato de ${config.name}`,
     },
   },
   contact: {

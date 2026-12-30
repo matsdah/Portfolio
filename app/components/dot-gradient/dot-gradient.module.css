@@ -1,0 +1,17 @@
+@layer components {
+  .dots {
+    pointer-events: none;
+
+    &[data-direction='vertical'] {
+      aspect-ratio: 136 / 766;
+      background: linear-gradient(to top, var(--accent), var(--textTitle));
+      mask: url('./dots-vertical.svg') center / 100% 100% no-repeat;
+    }
+
+    &[data-direction='horizontal'] {
+      aspect-ratio: 751 / 136;
+      background: linear-gradient(to right, var(--accent), var(--textTitle));
+      mask: url('./dots-horizontal.svg') center / 100% 100% no-repeat;
+    }
+  }
+}
