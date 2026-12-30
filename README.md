@@ -3,9 +3,9 @@
 </p>
 <h1 align="center">Personal portfolio</h1>
 
-[![Site preview](/public/site-preview.png)](https://mateoandrioli.pages.dev)
+[![Site preview](/public/site-preview.png)](https://mateoandrioli.com)
 
-My design portfolio to showcase a few projects. Built with [Remix](https://remix.run/) and drawn in one-bit black and white, with a small paint program on the homepage. View the [live site](https://mateoandrioli.pages.dev).
+My design portfolio to showcase a few projects. Built with [Remix](https://remix.run/) and drawn in one-bit black and white, with a small paint program on the homepage. View the [live site](https://mateoandrioli.com).
 
 ## Install & run
 

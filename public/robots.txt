@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mateoandrioli.pages.dev/sitemap.xml
+Sitemap: https://mateoandrioli.com/sitemap.xml

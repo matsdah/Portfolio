@@ -1,18 +1,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://mateoandrioli.pages.dev/</loc>
+    <loc>https://mateoandrioli.com/</loc>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://mateoandrioli.pages.dev/es</loc>
+    <loc>https://mateoandrioli.com/es</loc>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://mateoandrioli.pages.dev/es/contact</loc>
+    <loc>https://mateoandrioli.com/es/contact</loc>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://mateoandrioli.pages.dev/contact</loc>
+    <loc>https://mateoandrioli.com/contact</loc>
     <changefreq>monthly</changefreq>
   </url>
 </urlset>
