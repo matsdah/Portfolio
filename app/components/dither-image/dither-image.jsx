@@ -6,9 +6,18 @@ import styles from './dither-image.module.css';
 
 /**
  * Image shown in black and white dots, with a checkbox to see the original in color.
- * `pixel` is the size of the dots in css pixels.
+ * `pixel` is the size of the dots in css pixels, and `photo` uses tones suited to photos
+ * instead of screenshots.
  */
-export const DitherImage = ({ className, alt, width, height, pixel = 2, ...rest }) => {
+export const DitherImage = ({
+  className,
+  alt,
+  width,
+  height,
+  pixel = 1,
+  photo = false,
+  ...rest
+}) => {
   const [color, setColor] = useState(false);
   const imageRef = useRef();
   const canvasRef = useRef();
@@ -38,7 +47,7 @@ export const DitherImage = ({ className, alt, width, height, pixel = 2, ...rest 
       context.imageSmoothingQuality = 'high';
       context.drawImage(image, 0, 0, columns, rows);
       const pixels = context.getImageData(0, 0, columns, rows);
-      dither(pixels);
+      dither(pixels, { photo });
       context.putImageData(pixels, 0, 0);
       canvas.dataset.drawn = 'true';
     };
@@ -57,7 +66,7 @@ export const DitherImage = ({ className, alt, width, height, pixel = 2, ...rest 
       observer.disconnect();
       image.removeEventListener('load', schedule);
     };
-  }, [pixel]);
+  }, [pixel, photo]);
 
   return (
     <div className={classes(styles.container, className)}>

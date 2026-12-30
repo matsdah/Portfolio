@@ -1,6 +1,7 @@
 import chompChamps from '~/assets/chomp-champs.jpg';
 import estoiSocksLarge from '~/assets/estoisocks-large.jpg';
 import estoiSocks from '~/assets/estoisocks.jpg';
+import massOs from '~/assets/mass-os.png';
 import sleepLabLarge from '~/assets/sleep-lab-large.jpg';
 import sleepLab from '~/assets/sleep-lab.jpg';
 
@@ -16,6 +17,11 @@ export const projects = [
     key: 'sleepLab',
     link: 'https://github.com/matsdah/Programa-Laboratorio-De-Sueno-y-Memoria-ITBA',
     image: { src: sleepLab, srcSet: `${sleepLab} 1280w, ${sleepLabLarge} 2560w` },
+  },
+  {
+    key: 'massOs',
+    link: 'https://github.com/matsdah/MASS-OS',
+    image: { src: massOs, srcSet: `${massOs} 1280w` },
   },
   {
     key: 'chompChamps',

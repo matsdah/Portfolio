@@ -9,7 +9,7 @@ export default {
 export const Portrait = () => (
   <StoryContainer>
     <div style={{ width: 320 }}>
-      <DitherImage src={profileImg} width={480} height={640} alt="Portrait" />
+      <DitherImage photo src={profileImg} width={480} height={640} alt="Portrait" />
     </div>
   </StoryContainer>
 );

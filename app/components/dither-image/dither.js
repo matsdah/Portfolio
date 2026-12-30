@@ -1,8 +1,9 @@
 /**
  * Reduce rgba pixels to pure black and white in place, spreading three quarters of the
- * rounding error to nearby pixels (Atkinson dithering)
+ * rounding error to nearby pixels (Atkinson dithering). The default tones suit screenshots;
+ * `photo` keeps the shading of skin and sharpens fine details like hair and eyes.
  */
-export function dither({ data, width, height }) {
+export function dither({ data, width, height }, { photo = false } = {}) {
   const count = width * height;
   const grey = new Float32Array(count);
   const histogram = new Uint32Array(256);
@@ -10,17 +11,20 @@ export function dither({ data, width, height }) {
   for (let i = 0; i < count; i++) {
     const p = i * 4;
     const luminance = data[p] * 0.299 + data[p + 1] * 0.587 + data[p + 2] * 0.114;
-    // Count saturated colors as brighter than they are, so they don't sink into black
-    grey[i] = (luminance + Math.max(data[p], data[p + 1], data[p + 2])) / 2;
+    // In screenshots, count saturated colors as brighter, so they don't sink into black
+    grey[i] = photo
+      ? luminance
+      : (luminance + Math.max(data[p], data[p + 1], data[p + 2])) / 2;
     histogram[grey[i] | 0]++;
   }
 
-  // Stretch the contrast so the darkest and lightest 2% become pure black and white
+  // Stretch the contrast so the darkest 2% become pure black and the lightest pure white
   const cut = count * 0.02;
+  const highCut = photo ? count * 0.005 : cut;
   let low = 0;
   let high = 255;
   for (let sum = histogram[0]; sum < cut; sum += histogram[low]) low++;
-  for (let sum = histogram[255]; sum < cut; sum += histogram[high]) high--;
+  for (let sum = histogram[255]; sum < highCut; sum += histogram[high]) high--;
   const range = Math.max(high - low, 1);
   let mean = 0;
 
@@ -29,11 +33,16 @@ export function dither({ data, width, height }) {
     mean += grey[i] / count;
   }
 
-  // Lift the midtones of dark images, but keep their near blacks solid
-  const isDark = mean < 0.3;
+  // Deepen the midtones of photos, and lift those of dark screenshots while keeping
+  // their near blacks solid
+  const isDark = !photo && mean < 0.3;
   for (let i = 0; i < count; i++) {
-    grey[i] = (isDark ? Math.max(grey[i] - 0.05, 0) ** 0.65 : grey[i]) * 255;
+    if (photo) grey[i] **= 1.45;
+    else if (isDark) grey[i] = Math.max(grey[i] - 0.05, 0) ** 0.65;
+    grey[i] *= 255;
   }
+
+  if (photo) sharpen(grey, width, height, 1.5);
 
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
@@ -52,6 +61,31 @@ export function dither({ data, width, height }) {
 
       data.fill(value, i * 4, i * 4 + 3);
       data[i * 4 + 3] = 255;
+    }
+  }
+}
+
+/**
+ * Exaggerate the difference between each pixel and the average of its neighbors
+ */
+function sharpen(grey, width, height, amount) {
+  const source = grey.slice();
+
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      let sum = 0;
+      let neighbors = 0;
+
+      for (let ny = Math.max(y - 1, 0); ny <= Math.min(y + 1, height - 1); ny++) {
+        for (let nx = Math.max(x - 1, 0); nx <= Math.min(x + 1, width - 1); nx++) {
+          sum += source[ny * width + nx];
+          neighbors++;
+        }
+      }
+
+      const i = y * width + x;
+      const value = source[i] + (source[i] - sum / neighbors) * amount;
+      grey[i] = Math.min(Math.max(value, 0), 255);
     }
   }
 }

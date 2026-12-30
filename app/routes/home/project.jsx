@@ -18,7 +18,6 @@ export const Project = ({ id, title, description, facts, alt, link, image }) => 
     <Window id={id} title={title} className={styles.window} bodyClassName={styles.body}>
       <DitherImage
         className={styles.image}
-        pixel={1}
         srcSet={image.srcSet}
         src={image.src}
         sizes={`(max-width: ${media.tablet}px) 100vw, 680px`}

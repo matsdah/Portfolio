@@ -78,6 +78,17 @@ const en = {
         ],
         alt: 'Sleep analysis software showing brain, eye and muscle signals next to a frequency chart',
       },
+      massOs: {
+        title: 'MASS OS',
+        description:
+          'An x86-64 kernel that boots with no operating system underneath. It has its own shell, memory management, processes with priorities, semaphores and pipes. Team project at ITBA.',
+        facts: [
+          { label: 'Kind', value: 'Operating system kernel' },
+          { label: 'Made with', value: 'C and Assembly' },
+          { label: 'Made by', value: 'A team at ITBA' },
+        ],
+        alt: 'MASS OS shell in white text on black, listing its commands',
+      },
       chompChamps: {
         title: 'Chomp Champs',
         description:
@@ -102,11 +113,12 @@ const en = {
       },
     },
     profile: {
-      title: 'Hi there',
+      title: 'Hello, world!',
       tag: 'About me',
-      intro: 'I’m Mateo, a software developer, engineering student and designer.',
+      intro:
+        'I’m Mateo, a fourth-year Computer Engineering student at ITBA, focused on operating systems, backend development and web design. I’m a bridge between the technical side, teamwork built on soft skills, and self-directed learning.',
       outro:
-        'I’m always down for hearing about new projects, so feel free to drop me a line.',
+        'I’m looking for an internship at an organization that will help me learn, explore new technologies and improve my technical skills.',
       button: 'Send me a message',
       imageAlt: `Portrait of ${config.name}`,
     },
@@ -225,6 +237,17 @@ const es = {
         ],
         alt: 'Software de análisis del sueño con señales cerebrales, oculares y musculares junto a un gráfico de frecuencias',
       },
+      massOs: {
+        title: 'MASS OS',
+        description:
+          'Kernel x86-64 que arranca sin ningún sistema operativo debajo. Tiene su propia shell, manejo de memoria, procesos con prioridades, semáforos y pipes. Trabajo en equipo en el ITBA.',
+        facts: [
+          { label: 'Tipo', value: 'Kernel de sistema operativo' },
+          { label: 'Hecho con', value: 'C y Assembly' },
+          { label: 'Hecho por', value: 'Un equipo del ITBA' },
+        ],
+        alt: 'Shell de MASS OS en texto blanco sobre negro, con la lista de sus comandos',
+      },
       chompChamps: {
         title: 'Chomp Champs',
         description:
@@ -249,12 +272,12 @@ const es = {
       },
     },
     profile: {
-      title: 'Hola',
+      title: '¡Hola mundo!',
       tag: 'Sobre mí',
       intro:
-        'Soy Mateo. Me dedico al desarrollo de software y al diseño, y estudio ingeniería.',
+        'Soy Mateo, estudiante de 4to año de Ingeniería Informática en ITBA Universidad con enfoque en sistemas operativos, desarrollo backend y diseño web. Tengo un perfil puente entre lo técnico, el trabajo en equipo utilizando habilidades blandas y el aprendizaje autodidacta.',
       outro:
-        'Siempre me interesa conocer nuevos proyectos, así que cualquier mensaje es bienvenido.',
+        'Estoy buscando una oportunidad de pasantía en una organización que me ayude a aprender, explorar nuevas tecnologías y mejorar mis habilidades técnicas.',
       button: 'Enviar un mensaje',
       imageAlt: `Retrato de ${config.name}`,
     },
