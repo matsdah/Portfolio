@@ -13,7 +13,7 @@ npm run build            # production build into build/client and build/server
 npm run start            # serve an existing build with wrangler; run build first
 npm run dev:storybook    # component storybook at http://localhost:6006
 npm run build:storybook
-npm run deploy           # build + deploy to Cloudflare Pages (project "portfolio")
+npm run deploy           # build + deploy to Cloudflare Pages (project "mateoandrioli")
 npm run deploy:storybook # deploys ./storybook-static; run build:storybook first
 ```
 
@@ -65,4 +65,4 @@ To translate another page, add its text to both languages, add a `routes/es.<pag
 - Components live in `components/<name>/` with `<name>.jsx`, `<name>.module.css`, an `index.js` re-export and usually a `<name>.stories.jsx`.
 - Icons are symbols in the `components/icon/icons.svg` sprite, used as `<Icon icon="name" />`. `manifest.json` in the same folder only feeds the storybook, so update both when adding one.
 - Site identity (name, URL, social links) comes from `app/config.json`, and roles from `app/i18n/translations.js`; social links with an empty URL are hidden. The name is also hardcoded in the profile text in `translations.js`, `public/` (`manifest.json`, `humans.txt`), `package.json` and `.storybook/`. The logo path is duplicated in `components/monogram/monogram.jsx`, `public/favicon.svg` and `public/icon.svg`, and rasterised in the `public/` icons.
-- The `hamishw.com` URLs (`config.json`, `sitemap.xml`, `package.json`, `.storybook/`) still belong to the original author.
+- The site address (`https://mateoandrioli.pages.dev`) is set in `config.json`, `sitemap.xml`, `package.json`, `README.md` and `.storybook/`. Change it in all of them when a custom domain is added.

@@ -6,6 +6,6 @@ addons.setConfig({
     ...themes.dark,
     brandImage: './icon.svg',
     brandTitle: 'Mateo Andrioli Components',
-    brandUrl: 'https://hamishw.com',
+    brandUrl: 'https://mateoandrioli.pages.dev',
   },
 });
