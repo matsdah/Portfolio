@@ -19,7 +19,7 @@ npm run deploy:storybook # deploys ./storybook-static; run build:storybook first
 
 There is no test suite and no lint/format script. ESLint is configured, so run `npx eslint app` directly; formatting follows `.prettierrc`, but Prettier is not a dependency.
 
-Node must be `>=19.9.0` (`package.json` engines). `.node-version` says `18.0.0`, which is out of date. `.npmrc` sets `legacy-peer-deps=true`.
+Node must be `>=19.9.0` (`package.json` engines). `.node-version` pins `22.12.0`. Node 19 meets that range, but the locked Vite version rejects it. `.npmrc` sets `legacy-peer-deps=true`.
 
 Env vars go in `.dev.vars` (copy `.dev.vars.example`) and are read in loaders/actions through `context.cloudflare.env`, not `process.env`. In production they are set in the Cloudflare dashboard. The contact form needs the AWS SES credentials; the theme cookie uses `SESSION_SECRET`.
 
